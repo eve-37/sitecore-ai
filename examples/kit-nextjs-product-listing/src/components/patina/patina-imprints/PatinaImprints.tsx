@@ -179,28 +179,31 @@ export const Default = (props: PatinaImprintsProps): JSX.Element => {
       )}
 
       {animate ? (
-        // Pinned deck: the outer block provides one screen of scroll per card.
-        <div ref={ref} style={{ height: `${cards.length * 85 + 15}vh` }} className="relative mt-16">
-          <div className="sticky top-0 flex h-[100svh] flex-col items-center overflow-hidden pt-[11svh]">
-            {wordmarkEl}
-            <div className="relative mt-6 w-[min(672px,88vw)] flex-1">
-              {cards.map((card, i) => {
-                const d = i - progress; // < 0: lifted away, 0: front, > 0: waiting behind
-                const passed = d < 0;
-                const transform = passed
-                  ? `translateY(${d * 115}vh)`
-                  : `translateY(${Math.min(d, 3) * 26}px) scale(${1 - Math.min(d, 3) * 0.04})`;
-                return (
-                  <ImprintCard
-                    key={card.id}
-                    card={card}
-                    isEditing={false}
-                    inert={Math.abs(d) > 0.5}
-                    style={{ transform, zIndex: cards.length - i, transformOrigin: 'center bottom' }}
-                    className="absolute left-0 top-0 will-change-transform"
-                  />
-                );
-              })}
+        // The wordmark scrolls past, then the deck pins below the 72px site header.
+        // The outer block provides most of a screen of scroll per card.
+        <div className="mt-16 flex flex-col items-center">
+          {wordmarkEl}
+          <div ref={ref} style={{ height: `${cards.length * 85 + 15}vh` }} className="relative w-full">
+            <div className="sticky top-[72px] flex h-[calc(100svh-72px)] items-center justify-center overflow-hidden">
+              <div className="relative aspect-[4/5] w-[min(672px,88vw)] sm:aspect-[672/492]">
+                {cards.map((card, i) => {
+                  const d = i - progress; // < 0: lifted away, 0: front, > 0: waiting behind
+                  const passed = d < 0;
+                  const transform = passed
+                    ? `translateY(${d * 115}vh)`
+                    : `translateY(${Math.min(d, 3) * 26}px) scale(${1 - Math.min(d, 3) * 0.04})`;
+                  return (
+                    <ImprintCard
+                      key={card.id}
+                      card={card}
+                      isEditing={false}
+                      inert={Math.abs(d) > 0.5}
+                      style={{ transform, zIndex: cards.length - i, transformOrigin: 'center bottom' }}
+                      className="absolute left-0 top-0 will-change-transform"
+                    />
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
