@@ -121,7 +121,7 @@ const FilterSelect = ({
           aria-label={label}
           className={cn(
             sans,
-            'absolute left-0 right-0 top-[calc(100%+8px)] z-30 m-0 list-none overflow-hidden rounded-xl bg-[#3e3a36]/95 p-2 text-white shadow-lg backdrop-blur-md'
+            'absolute left-0 right-0 top-[calc(100%+8px)] z-30 m-0 list-none overflow-hidden rounded-xl bg-[#3e3a36]/[95%] p-2 text-white shadow-lg backdrop-blur-md'
           )}
         >
           {all.map((o, i) => (
@@ -136,7 +136,7 @@ const FilterSelect = ({
               }}
               className={cn(
                 'cursor-pointer rounded-lg px-4 py-3 text-base',
-                i === active && 'bg-white/10',
+                i === active && 'bg-white/[10%]',
                 o.value === value && 'font-semibold'
               )}
             >
