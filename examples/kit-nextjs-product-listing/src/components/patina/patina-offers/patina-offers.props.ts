@@ -1,6 +1,15 @@
 import type { Field, ImageField, LinkField } from '@sitecore-content-sdk/nextjs';
 import type { ComponentProps } from '@/lib/component-props';
 
+/** Droplink target as returned by the layout service (a PatinaDestination item). */
+export interface PatinaOfferDestination {
+  id?: string;
+  name?: string;
+  displayName?: string;
+  url?: string;
+  fields?: { tabLabel?: Field<string> };
+}
+
 /**
  * Reusable "content fragment" item:
  * /sitecore/templates/Project/patinahotel/PatinaOffer
@@ -15,8 +24,10 @@ export interface PatinaOfferFields {
   /** Sitecore Date field (ISO string, or Sitecore's raw yyyyMMddTHHmmssZ). */
   endDate?: Field<string>;
   link?: LinkField;
-  /** Droplink to a PatinaDestination item (resolved to an item object by the layout service). */
-  destination?: { id?: string; name?: string; displayName?: string } | null;
+  /** Droplink to a PatinaDestination item; drives the "All Destinations" filter. */
+  destination?: PatinaOfferDestination | null;
+  /** Droplist (item name from Data/Offer Types), e.g. "Stay Offers"; drives the "All Offers" filter. */
+  offerType?: Field<string>;
 }
 
 export interface PatinaOfferItem {
@@ -35,6 +46,8 @@ export interface PatinaOfferItem {
  * Offers folder instead, which returns `{ items: PatinaOfferItem[] }` and no heading/link.
  */
 export interface PatinaOffersFields {
+  /** Optional small label above the heading, e.g. "Exclusive Offers". */
+  label?: Field<string>;
   heading?: Field<string>;
   ctaLink?: LinkField;
   offers?: PatinaOfferItem[];
