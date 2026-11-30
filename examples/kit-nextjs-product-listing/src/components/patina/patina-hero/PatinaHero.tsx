@@ -80,13 +80,13 @@ const PatinaHeroBase = ({
         aria-hidden="true"
         className={cn(
           'pointer-events-none absolute inset-0 -z-10',
-          isHero ? 'bg-black/10' : 'bg-black/20'
+          isHero ? 'bg-black/[10%]' : 'bg-black/[20%]'
         )}
       />
       {isHero && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/[35%] to-transparent"
         />
       )}
 
