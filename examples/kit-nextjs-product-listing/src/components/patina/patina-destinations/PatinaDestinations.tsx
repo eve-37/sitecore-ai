@@ -134,11 +134,11 @@ export const Default = (props: PatinaDestinationsProps): JSX.Element => {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-black/10"
+              className="pointer-events-none absolute inset-0 -z-10 bg-black/[10%]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-black/25 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-black/[25%] to-transparent"
             />
 
             <div className="relative mx-auto flex max-w-[1240px] flex-col items-center px-6 pt-28 text-center sm:pt-36">
@@ -182,7 +182,7 @@ export const Default = (props: PatinaDestinationsProps): JSX.Element => {
           <div
             role="tablist"
             aria-label={fields.label?.value || 'Destinations'}
-            className="relative flex max-w-full overflow-x-auto rounded-full bg-black/30 p-1.5 sm:p-2 backdrop-blur-[24px] [scrollbar-width:none]"
+            className="relative flex max-w-full overflow-x-auto rounded-full bg-black/[30%] p-1.5 sm:p-2 backdrop-blur-[24px] [scrollbar-width:none]"
           >
             <span
               aria-hidden="true"
@@ -208,7 +208,7 @@ export const Default = (props: PatinaDestinationsProps): JSX.Element => {
                   className={cn(
                     uiFont,
                     'relative z-10 shrink-0 rounded-full px-3 py-3.5 text-[12px] uppercase leading-none tracking-[0.12em] transition-colors duration-300 sm:px-6 sm:py-4 sm:text-[15px] sm:tracking-[0.15em]',
-                    isActive ? 'text-black' : 'text-white hover:text-white/80',
+                    isActive ? 'text-black' : 'text-white hover:text-white/[80%]',
                     'focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-white'
                   )}
                 >
