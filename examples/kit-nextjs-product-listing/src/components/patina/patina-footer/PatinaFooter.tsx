@@ -1,4 +1,4 @@
-import type { JSX } from 'react';
+import type { JSX, ReactNode } from 'react';
 import type { Field, LinkField } from '@sitecore-content-sdk/nextjs';
 import { Text } from '@sitecore-content-sdk/nextjs';
 import { cn } from '@/lib/utils';
@@ -20,6 +20,10 @@ import type { PatinaFooterProps } from './patina-footer.props';
  * Site footer from patinahotels.com: destination cards, three link columns with social
  * icons, then copyright and legal links. Place it in a "Footer" partial design
  * (headless-footer placeholder) so every page shares one datasource.
+ *
+ * Variants:
+ * - Default     -> brand footer (destination cards + "Get to know us" columns)
+ * - Destination -> destination pages: contact row + five link columns
  */
 
 const rowGrid = 'grid grid-cols-1 gap-6 lg:grid-cols-[250px_1fr] lg:gap-0';
@@ -133,6 +137,40 @@ const DestinationCard = ({ d, prefix }: { d: PatinaDestinationItem; prefix: stri
   );
 };
 
+const Socials = ({ fields, className }: { fields: PatinaFooterProps['fields']; className?: string }): JSX.Element | null => {
+  const socials = SOCIAL.filter((s) => (fields[s.key] as LinkField | undefined)?.value?.href);
+  if (!socials.length) return null;
+  return (
+    <ul className={cn('m-0 flex list-none gap-3 p-0', className)}>
+      {socials.map((s) => (
+        <li key={s.key}>
+          <a
+            href={(fields[s.key] as LinkField).value.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            className="block text-[#8a8a8a] transition-colors hover:text-[#333]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6">
+              {s.path}
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+const LegalRow = ({ fields, isEditing }: { fields: PatinaFooterProps['fields']; isEditing: boolean }): JSX.Element => (
+  <div className="relative border-t border-[#e5e5e5] px-5 pb-12 pt-12 sm:px-10">
+    <BackToTop />
+    {fields.copyright && (fields.copyright.value || isEditing) && (
+      <Text tag="p" field={fields.copyright} className="text-[0.95rem] text-[#555]" />
+    )}
+    <LinkList items={fields.legalLinks} className="mt-12 flex flex-wrap gap-x-8 gap-y-3" linkClassName="text-base text-[#555]" />
+  </div>
+);
+
 export const Default = (props: PatinaFooterProps): JSX.Element => {
   const { fields, params, page } = props;
   const isEditing = page?.mode?.isEditing ?? false;
@@ -143,7 +181,6 @@ export const Default = (props: PatinaFooterProps): JSX.Element => {
 
   const prefix = fields.destinationPrefix?.value ?? '';
   const destinations = (fields.destinations ?? []).filter((d) => d?.fields);
-  const socials = SOCIAL.filter((s) => (fields[s.key] as LinkField | undefined)?.value?.href);
 
   return (
     <div
@@ -177,41 +214,135 @@ export const Default = (props: PatinaFooterProps): JSX.Element => {
           <Column heading={fields.column2Heading} links={fields.column2Links} isEditing={isEditing} />
           <div>
             <Column heading={fields.column3Heading} links={fields.column3Links} isEditing={isEditing} />
-            {socials.length > 0 && (
-              <ul className="m-0 mt-8 flex list-none gap-3 p-0">
-                {socials.map((s) => (
-                  <li key={s.key}>
-                    <a
-                      href={(fields[s.key] as LinkField).value.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={s.label}
-                      className="block text-[#8a8a8a] transition-colors hover:text-[#333]"
-                    >
-                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6">
-                        {s.path}
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <Socials fields={fields} className="mt-8" />
           </div>
         </div>
       </div>
 
-      {/* Copyright + legal */}
-      <div className="relative border-t border-[#e5e5e5] px-5 pb-12 pt-12 sm:px-10">
-        <BackToTop />
-        {fields.copyright && (fields.copyright.value || isEditing) && (
-          <Text tag="p" field={fields.copyright} className="text-[0.95rem] text-[#555]" />
+      <LegalRow fields={fields} isEditing={isEditing} />
+    </div>
+  );
+};
+
+const ContactBlock = ({ label, children }: { label: string; children: ReactNode }): JSX.Element => (
+  <div>
+    <h3 className={cn(sans, 'mb-2 text-[0.95rem] font-normal text-[#6b6b6b]')}>{label}</h3>
+    <div className={cn(serif, 'text-[1.15rem] leading-[1.3] text-[#333]')}>{children}</div>
+  </div>
+);
+
+/**
+ * Destination footer (e.g. Patina Maldives): contact row (address + socials, phone,
+ * email, enquiries, information), then five link columns (destinations + four lists),
+ * then the shared copyright / legal row.
+ */
+export const Destination = (props: PatinaFooterProps): JSX.Element => {
+  const { fields, params, page } = props;
+  const isEditing = page?.mode?.isEditing ?? false;
+
+  if (!fields) {
+    return <NoDataFallback componentName="PatinaFooter" />;
+  }
+
+  const { address, addressLink, phone, email } = fields;
+  const destinations = (fields.destinations ?? []).filter((d) => d?.fields);
+  const linkCls = cn(linkHover);
+  const addressText = address && (address.value || isEditing) && (
+    <Text field={address} tag="span" className="whitespace-pre-line" />
+  );
+
+  return (
+    <div
+      data-component="PatinaFooter"
+      data-variant="destination"
+      id={params?.RenderingIdentifier}
+      className={cn('component patina-footer w-full bg-white text-[#333]', sans, params?.styles)}
+    >
+      {/* Contact row */}
+      <div className="grid grid-cols-1 gap-8 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-5 lg:gap-6">
+        <div>
+          {(address?.value || isEditing) && (
+            <ContactBlock label="Address">
+              {addressLink?.value?.href && !isEditing ? (
+                <a href={addressLink.value.href} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  {addressText}
+                </a>
+              ) : (
+                addressText
+              )}
+            </ContactBlock>
+          )}
+          <Socials fields={fields} className="mt-8" />
+        </div>
+        {phone && (phone.value || isEditing) && (
+          <ContactBlock label="Phone">
+            {isEditing ? (
+              <Text field={phone} tag="span" />
+            ) : (
+              <a href={`tel:${phone.value.replace(/[^\d+]/g, '')}`} className={linkCls}>
+                {phone.value}
+              </a>
+            )}
+          </ContactBlock>
         )}
-        <LinkList
-          items={fields.legalLinks}
-          className="mt-12 flex flex-wrap gap-x-8 gap-y-3"
-          linkClassName="text-base text-[#555]"
-        />
+        {email && (email.value || isEditing) && (
+          <ContactBlock label="Email">
+            {isEditing ? (
+              <Text field={email} tag="span" className="break-all" />
+            ) : (
+              <a href={`mailto:${email.value}`} className={cn(linkCls, 'break-all')}>
+                {email.value}
+              </a>
+            )}
+          </ContactBlock>
+        )}
+        {(fields.enquiriesLinks?.length || isEditing) && (
+          <ContactBlock label="Enquiries">
+            <LinkList items={fields.enquiriesLinks} className="flex flex-col gap-2" />
+          </ContactBlock>
+        )}
+        {(fields.informationLinks?.length || isEditing) && (
+          <ContactBlock label="Information">
+            <LinkList items={fields.informationLinks} className="flex flex-col gap-2" />
+          </ContactBlock>
+        )}
       </div>
+
+      {/* Link columns */}
+      <div className="grid grid-cols-2 gap-8 border-t border-[#e5e5e5] px-5 py-8 sm:grid-cols-3 sm:px-8 lg:grid-cols-5 lg:gap-6">
+        <div>
+          {fields.destinationsColumnHeading && (fields.destinationsColumnHeading.value || isEditing) && (
+            <Text
+              tag="h3"
+              field={fields.destinationsColumnHeading}
+              className={cn(sans, 'mb-2 text-[0.95rem] font-normal text-[#6b6b6b]')}
+            />
+          )}
+          <ul className={cn(serif, 'm-0 flex list-none flex-col gap-2 p-0 text-[1.15rem] leading-[1.3]')}>
+            {destinations.map((d) => {
+              const href = d.fields?.ctaLink?.value?.href;
+              const name = d.fields?.tabLabel?.value || d.displayName || d.name;
+              return (
+                <li key={d.id}>
+                  {href ? (
+                    <a href={href} className={linkHover}>
+                      {name}
+                    </a>
+                  ) : (
+                    name
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <Column heading={fields.column1Heading} links={fields.column1Links} isEditing={isEditing} />
+        <Column heading={fields.column2Heading} links={fields.column2Links} isEditing={isEditing} />
+        <Column heading={fields.column3Heading} links={fields.column3Links} isEditing={isEditing} />
+        <Column heading={fields.column4Heading} links={fields.column4Links} isEditing={isEditing} />
+      </div>
+
+      <LegalRow fields={fields} isEditing={isEditing} />
     </div>
   );
 };
