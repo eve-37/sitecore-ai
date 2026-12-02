@@ -20,6 +20,19 @@ export interface PatinaFooterFields {
   facebookLink?: LinkField;
   copyright?: Field<string>;
   legalLinks?: PatinaNavLinkItem[];
+
+  /* --- Destination variant (contact row + five link columns) --- */
+  /** Multi-line address; links to `addressLink` (e.g. a map) when set. */
+  address?: Field<string>;
+  addressLink?: LinkField;
+  phone?: Field<string>;
+  email?: Field<string>;
+  enquiriesLinks?: PatinaNavLinkItem[];
+  informationLinks?: PatinaNavLinkItem[];
+  /** Heading of the destinations column, e.g. "Destinations". */
+  destinationsColumnHeading?: Field<string>;
+  column4Heading?: Field<string>;
+  column4Links?: PatinaNavLinkItem[];
 }
 
 export interface PatinaFooterProps extends ComponentProps {
