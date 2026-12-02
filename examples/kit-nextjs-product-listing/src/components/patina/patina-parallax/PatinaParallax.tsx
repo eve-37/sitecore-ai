@@ -24,7 +24,7 @@ const underline =
   'relative inline-block after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4';
 
 const PanelText = ({ panel, isEditing }: { panel: PatinaParallaxPanelItem; isEditing: boolean }): JSX.Element => {
-  const { label, heading, ctaLink } = panel.fields;
+  const { label, heading, body, ctaLink } = panel.fields;
   const showCta = Boolean(ctaLink) && (isEditing || Boolean(ctaLink?.value?.href));
   return (
     <div className="relative mx-auto flex max-w-[760px] flex-col items-center px-6 text-center text-white">
@@ -36,6 +36,9 @@ const PanelText = ({ panel, isEditing }: { panel: PatinaParallaxPanelItem; isEdi
         field={heading}
         className={cn(serif, 'text-balance text-[2rem] font-normal leading-[1.15] tracking-[-0.03em] sm:text-[2.5rem]')}
       />
+      {body && (body.value || isEditing) && (
+        <Text tag="p" field={body} className={cn(serif, 'mt-8 max-w-[640px] text-[1.15rem] leading-[1.35] tracking-[-0.01em]')} />
+      )}
       {showCta && ctaLink && <CompatibleLink field={ctaLink} className={cn(sans, caps, underline, 'mt-10 text-white')} />}
     </div>
   );

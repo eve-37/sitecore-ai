@@ -9,6 +9,8 @@ import type { ReferencedItem } from '../shared/patina-shared.util';
 export interface PatinaParallaxPanelFields {
   label?: Field<string>;
   heading: Field<string>;
+  /** Optional paragraph under the heading (e.g. Our Brand's Conscious Luxury panels). */
+  body?: Field<string>;
   ctaLink?: LinkField;
   image: ImageField;
 }
