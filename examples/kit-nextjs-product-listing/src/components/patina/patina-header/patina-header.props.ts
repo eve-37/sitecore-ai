@@ -21,6 +21,16 @@ export interface PatinaHeaderFields {
   promoLink?: LinkField;
   /** Up to three story cards whose images are fanned out under the promo. */
   promoCards?: PatinaImprintCardItem[];
+
+  /* --- Destination variant --- */
+  /** Line under the PATINA lockup while the header is transparent, e.g. "Maldives · Fari Islands". */
+  subtitle?: Field<string>;
+  /** Where the logo links to (the destination's home page). Defaults to "/". */
+  homeLink?: LinkField;
+  /** Link back to the brand site, e.g. "patinahotels.com". */
+  brandLink?: LinkField;
+  /** Secondary call to action in the open menu, e.g. "Reserve your experience". */
+  reserveLink?: LinkField;
 }
 
 export interface PatinaHeaderProps extends ComponentProps {
