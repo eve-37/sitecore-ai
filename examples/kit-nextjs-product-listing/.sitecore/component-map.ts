@@ -132,6 +132,9 @@ import * as MultiPromoTabdev from 'src/components/multi-promo-tabs/MultiPromoTab
 import * as ModeToggledev from 'src/components/mode-toggle/mode-toggle.dev';
 import * as MediaSectiondev from 'src/components/media-section/MediaSection.dev';
 import * as MandaiMastheadCarousel from 'src/components/mandai/mandai-masthead-carousel/MandaiMastheadCarousel';
+import * as MandaiHeader from 'src/components/mandai/mandai-header/MandaiHeader';
+import * as MandaiIntro from 'src/components/mandai/mandai-intro/MandaiIntro';
+import * as MandaiWilderWorld from 'src/components/mandai/mandai-wilder-world/MandaiWilderWorld';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LogoItem from 'src/components/logo-tabs/LogoItem';
@@ -364,6 +367,9 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ModeToggle', { ...ModeToggledev }],
   ['MediaSection', { ...MediaSectiondev }],
   ['MandaiMastheadCarousel', { ...MandaiMastheadCarousel, componentType: 'client' }],
+  ['MandaiHeader', { ...MandaiHeader, componentType: 'client' }],
+  ['MandaiIntro', { ...MandaiIntro }],
+  ['MandaiWilderWorld', { ...MandaiWilderWorld }],
   ['Meteors', { ...Meteors, componentType: 'client' }],
   ['LogoTabs', { ...LogoTabs, componentType: 'client' }],
   ['LogoItem', { ...LogoItem }],

@@ -82,6 +82,7 @@ import * as MultiPromoTabs from 'src/components/multi-promo-tabs/MultiPromoTabs'
 import * as ModeToggledev from 'src/components/mode-toggle/mode-toggle.dev';
 import * as MediaSectiondev from 'src/components/media-section/MediaSection.dev';
 import * as MandaiMastheadCarousel from 'src/components/mandai/mandai-masthead-carousel/MandaiMastheadCarousel';
+import * as MandaiHeader from 'src/components/mandai/mandai-header/MandaiHeader';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LocationSearchTitleZipCentereddev from 'src/components/location-search/LocationSearchTitleZipCentered.dev';
@@ -211,6 +212,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ModeToggle', { ...ModeToggledev }],
   ['MediaSection', { ...MediaSectiondev }],
   ['MandaiMastheadCarousel', { ...MandaiMastheadCarousel }],
+  ['MandaiHeader', { ...MandaiHeader }],
   ['Meteors', { ...Meteors }],
   ['LogoTabs', { ...LogoTabs }],
   ['LocationSearchTitleZipCentered', { ...LocationSearchTitleZipCentereddev }],
