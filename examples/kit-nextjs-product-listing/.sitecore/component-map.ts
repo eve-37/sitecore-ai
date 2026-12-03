@@ -39,6 +39,7 @@ import * as SubmissionFormDefaultdev from 'src/components/submission-form/Submis
 import * as SubmissionFormCentereddev from 'src/components/submission-form/SubmissionFormCentered.dev';
 import * as SubmissionForm from 'src/components/submission-form/SubmissionForm';
 import * as StructuredData from 'src/components/structured-data/StructuredData';
+import * as StatHighlights from 'src/components/stat-highlights/StatHighlights';
 import * as SlideCarouseldev from 'src/components/slide-carousel/SlideCarousel.dev';
 import * as Video from 'src/components/site-three/Video';
 import * as TitleAndText from 'src/components/site-three/TitleAndText';
@@ -106,6 +107,20 @@ import * as ProductListingDefaultdev from 'src/components/product-listing/Produc
 import * as ProductListingCarddev from 'src/components/product-listing/ProductListingCard.dev';
 import * as ProductListing from 'src/components/product-listing/ProductListing';
 import * as Portaldev from 'src/components/portal/portal.dev';
+import * as PatinaToggleBanner from 'src/components/patina/patina-toggle-banner/PatinaToggleBanner';
+import * as PatinaTextImage from 'src/components/patina/patina-text-image/PatinaTextImage';
+import * as PatinaParallax from 'src/components/patina/patina-parallax/PatinaParallax';
+import * as PatinaOffers from 'src/components/patina/patina-offers/PatinaOffers';
+import * as PatinaNewsletter from 'src/components/patina/patina-newsletter/PatinaNewsletter';
+import * as PatinaImprints from 'src/components/patina/patina-imprints/PatinaImprints';
+import * as PatinaHero from 'src/components/patina/patina-hero/PatinaHero';
+import * as PatinaHeader from 'src/components/patina/patina-header/PatinaHeader';
+import * as PatinaFooter from 'src/components/patina/patina-footer/PatinaFooter';
+import * as PatinaDestinations from 'src/components/patina/patina-destinations/PatinaDestinations';
+import * as PatinaDestinationHero from 'src/components/patina/patina-destination-hero/PatinaDestinationHero';
+import * as PatinaCarousel from 'src/components/patina/patina-carousel/PatinaCarousel';
+import * as PatinaBrandIntro from 'src/components/patina/patina-brand-intro/PatinaBrandIntro';
+import * as PatinaAwards from 'src/components/patina/patina-awards/PatinaAwards';
 import * as PageHeaderFiftyFiftydev from 'src/components/page-header/PageHeaderFiftyFifty.dev';
 import * as PageHeaderDefaultdev from 'src/components/page-header/PageHeaderDefault.dev';
 import * as PageHeaderCentereddev from 'src/components/page-header/PageHeaderCentered.dev';
@@ -116,6 +131,7 @@ import * as MultiPromoTabs from 'src/components/multi-promo-tabs/MultiPromoTabs'
 import * as MultiPromoTabdev from 'src/components/multi-promo-tabs/MultiPromoTab.dev';
 import * as ModeToggledev from 'src/components/mode-toggle/mode-toggle.dev';
 import * as MediaSectiondev from 'src/components/media-section/MediaSection.dev';
+import * as MandaiMastheadCarousel from 'src/components/mandai/mandai-masthead-carousel/MandaiMastheadCarousel';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LogoItem from 'src/components/logo-tabs/LogoItem';
@@ -162,6 +178,7 @@ import * as HeroImageBottomdev from 'src/components/hero/HeroImageBottom.dev';
 import * as HeroImageBackgrounddev from 'src/components/hero/HeroImageBackground.dev';
 import * as HeroDefaultdev from 'src/components/hero/HeroDefault.dev';
 import * as Hero from 'src/components/hero/Hero';
+import * as HeaderNav from 'src/components/header-nav/HeaderNav';
 import * as GlobalHeaderDefaultdev from 'src/components/global-header/GlobalHeaderDefault.dev';
 import * as GlobalHeaderCentereddev from 'src/components/global-header/GlobalHeaderCentered.dev';
 import * as GlobalHeader from 'src/components/global-header/GlobalHeader';
@@ -180,6 +197,8 @@ import * as EmailSignupFormdev from 'src/components/forms/email/EmailSignupForm.
 import * as FooterNavigationCalloutdev from 'src/components/footer-navigation-callout/FooterNavigationCallout.dev';
 import * as FloatingDockdev from 'src/components/floating-dock/floating-dock.dev';
 import * as Flexdev from 'src/components/flex/Flex.dev';
+import * as FeatureSplit from 'src/components/feature-split/FeatureSplit';
+import * as EventCard from 'src/components/event-card/EventCard';
 import * as CtaBanner from 'src/components/cta-banner/CtaBanner';
 import * as ContentSdkRichText from 'src/components/content-sdk-rich-text/ContentSdkRichText';
 import * as ContainerFullWidth from 'src/components/container/container-full-width/ContainerFullWidth';
@@ -253,6 +272,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SubmissionFormCentered', { ...SubmissionFormCentereddev }],
   ['SubmissionForm', { ...SubmissionForm }],
   ['StructuredData', { ...StructuredData }],
+  ['StatHighlights', { ...StatHighlights, componentType: 'client' }],
   ['SlideCarousel', { ...SlideCarouseldev }],
   ['Video', { ...Video }],
   ['TitleAndText', { ...TitleAndText }],
@@ -319,6 +339,20 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProductListingCard', { ...ProductListingCarddev }],
   ['ProductListing', { ...ProductListing, componentType: 'client' }],
   ['Portal', { ...Portaldev }],
+  ['PatinaToggleBanner', { ...PatinaToggleBanner, componentType: 'client' }],
+  ['PatinaTextImage', { ...PatinaTextImage }],
+  ['PatinaParallax', { ...PatinaParallax, componentType: 'client' }],
+  ['PatinaOffers', { ...PatinaOffers }],
+  ['PatinaNewsletter', { ...PatinaNewsletter }],
+  ['PatinaImprints', { ...PatinaImprints, componentType: 'client' }],
+  ['PatinaHero', { ...PatinaHero }],
+  ['PatinaHeader', { ...PatinaHeader, componentType: 'client' }],
+  ['PatinaFooter', { ...PatinaFooter }],
+  ['PatinaDestinations', { ...PatinaDestinations, componentType: 'client' }],
+  ['PatinaDestinationHero', { ...PatinaDestinationHero }],
+  ['PatinaCarousel', { ...PatinaCarousel, componentType: 'client' }],
+  ['PatinaBrandIntro', { ...PatinaBrandIntro }],
+  ['PatinaAwards', { ...PatinaAwards }],
   ['PageHeaderFiftyFifty', { ...PageHeaderFiftyFiftydev }],
   ['PageHeaderDefault', { ...PageHeaderDefaultdev }],
   ['PageHeaderCentered', { ...PageHeaderCentereddev }],
@@ -329,6 +363,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MultiPromoTab', { ...MultiPromoTabdev }],
   ['ModeToggle', { ...ModeToggledev }],
   ['MediaSection', { ...MediaSectiondev }],
+  ['MandaiMastheadCarousel', { ...MandaiMastheadCarousel, componentType: 'client' }],
   ['Meteors', { ...Meteors, componentType: 'client' }],
   ['LogoTabs', { ...LogoTabs, componentType: 'client' }],
   ['LogoItem', { ...LogoItem }],
@@ -373,6 +408,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['HeroImageBackground', { ...HeroImageBackgrounddev }],
   ['HeroDefault', { ...HeroDefaultdev }],
   ['Hero', { ...Hero, componentType: 'client' }],
+  ['HeaderNav', { ...HeaderNav }],
   ['GlobalHeaderDefault', { ...GlobalHeaderDefaultdev }],
   ['GlobalHeaderCentered', { ...GlobalHeaderCentereddev }],
   ['GlobalHeader', { ...GlobalHeader, componentType: 'client' }],
@@ -390,6 +426,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['FooterNavigationCallout', { ...FooterNavigationCalloutdev }],
   ['FloatingDock', { ...FloatingDockdev }],
   ['Flex', { ...Flexdev }],
+  ['FeatureSplit', { ...FeatureSplit }],
+  ['EventCard', { ...EventCard, componentType: 'client' }],
   ['CtaBanner', { ...CtaBanner }],
   ['ContentSdkRichText', { ...ContentSdkRichText }],
   ['ContainerFullWidth', { ...ContainerFullWidth }],
