@@ -22,6 +22,7 @@ import * as LinkList from 'src/components/sxa/LinkList';
 import * as ContentBlock from 'src/components/sxa/ContentBlock';
 import * as ButtonNavigationclient from 'src/components/sxa/ButtonNavigation.client';
 import * as SubscriptionBanner from 'src/components/subscription-banner/SubscriptionBanner';
+import * as StatHighlights from 'src/components/stat-highlights/StatHighlights';
 import * as SlideCarouseldev from 'src/components/slide-carousel/SlideCarousel.dev';
 import * as TextSlider from 'src/components/site-three/TextSlider';
 import * as ProductPageHeader from 'src/components/site-three/ProductPageHeader';
@@ -65,6 +66,12 @@ import * as ProductListingSliderdev from 'src/components/product-listing/Product
 import * as ProductListingDefaultdev from 'src/components/product-listing/ProductListingDefault.dev';
 import * as ProductListing from 'src/components/product-listing/ProductListing';
 import * as Portaldev from 'src/components/portal/portal.dev';
+import * as PatinaToggleBanner from 'src/components/patina/patina-toggle-banner/PatinaToggleBanner';
+import * as PatinaParallax from 'src/components/patina/patina-parallax/PatinaParallax';
+import * as PatinaImprints from 'src/components/patina/patina-imprints/PatinaImprints';
+import * as PatinaHeader from 'src/components/patina/patina-header/PatinaHeader';
+import * as PatinaDestinations from 'src/components/patina/patina-destinations/PatinaDestinations';
+import * as PatinaCarousel from 'src/components/patina/patina-carousel/PatinaCarousel';
 import * as PageHeaderFiftyFiftydev from 'src/components/page-header/PageHeaderFiftyFifty.dev';
 import * as PageHeaderDefaultdev from 'src/components/page-header/PageHeaderDefault.dev';
 import * as PageHeaderCentereddev from 'src/components/page-header/PageHeaderCentered.dev';
@@ -74,6 +81,7 @@ import * as PageHeader from 'src/components/page-header/PageHeader';
 import * as MultiPromoTabs from 'src/components/multi-promo-tabs/MultiPromoTabs';
 import * as ModeToggledev from 'src/components/mode-toggle/mode-toggle.dev';
 import * as MediaSectiondev from 'src/components/media-section/MediaSection.dev';
+import * as MandaiMastheadCarousel from 'src/components/mandai/mandai-masthead-carousel/MandaiMastheadCarousel';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LocationSearchTitleZipCentereddev from 'src/components/location-search/LocationSearchTitleZipCentered.dev';
@@ -112,6 +120,7 @@ import * as ZipcodeSearchFormdev from 'src/components/forms/zipcode/ZipcodeSearc
 import * as SubmitInfoFormdev from 'src/components/forms/submitinfo/SubmitInfoForm.dev';
 import * as EmailSignupFormdev from 'src/components/forms/email/EmailSignupForm.dev';
 import * as FloatingDockdev from 'src/components/floating-dock/floating-dock.dev';
+import * as EventCard from 'src/components/event-card/EventCard';
 import * as ProductsSection from 'src/components/component-library/ProductsSection';
 import * as Header from 'src/components/component-library/Header';
 import * as FeaturesSection from 'src/components/component-library/FeaturesSection';
@@ -143,6 +152,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ContentBlock', { ...ContentBlock }],
   ['ButtonNavigation', { ...ButtonNavigationclient }],
   ['SubscriptionBanner', { ...SubscriptionBanner }],
+  ['StatHighlights', { ...StatHighlights }],
   ['SlideCarousel', { ...SlideCarouseldev }],
   ['TextSlider', { ...TextSlider }],
   ['ProductPageHeader', { ...ProductPageHeader }],
@@ -185,6 +195,12 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ProductListingDefault', { ...ProductListingDefaultdev }],
   ['ProductListing', { ...ProductListing }],
   ['Portal', { ...Portaldev }],
+  ['PatinaToggleBanner', { ...PatinaToggleBanner }],
+  ['PatinaParallax', { ...PatinaParallax }],
+  ['PatinaImprints', { ...PatinaImprints }],
+  ['PatinaHeader', { ...PatinaHeader }],
+  ['PatinaDestinations', { ...PatinaDestinations }],
+  ['PatinaCarousel', { ...PatinaCarousel }],
   ['PageHeaderFiftyFifty', { ...PageHeaderFiftyFiftydev }],
   ['PageHeaderDefault', { ...PageHeaderDefaultdev }],
   ['PageHeaderCentered', { ...PageHeaderCentereddev }],
@@ -194,6 +210,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MultiPromoTabs', { ...MultiPromoTabs }],
   ['ModeToggle', { ...ModeToggledev }],
   ['MediaSection', { ...MediaSectiondev }],
+  ['MandaiMastheadCarousel', { ...MandaiMastheadCarousel }],
   ['Meteors', { ...Meteors }],
   ['LogoTabs', { ...LogoTabs }],
   ['LocationSearchTitleZipCentered', { ...LocationSearchTitleZipCentereddev }],
@@ -230,6 +247,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['SubmitInfoForm', { ...SubmitInfoFormdev }],
   ['EmailSignupForm', { ...EmailSignupFormdev }],
   ['FloatingDock', { ...FloatingDockdev }],
+  ['EventCard', { ...EventCard }],
   ['ProductsSection', { ...ProductsSection }],
   ['Header', { ...Header }],
   ['FeaturesSection', { ...FeaturesSection }],
