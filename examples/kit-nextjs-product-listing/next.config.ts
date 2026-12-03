@@ -97,6 +97,19 @@ const nextConfig: NextConfig = {
         destination: '/api/well-known/ai-txt',
         locale: false,
       },
+      // Mandai WRS web fonts: licensed, so they live in the Sitecore Media Library, not in git.
+      // MANDAI_FONTS_BASE_URL = the published Edge media URL of
+      // /sitecore/media library/Project/mandai/mandai-wrs/fonts (no trailing slash).
+      // Same-origin path avoids cross-origin font loading issues.
+      ...(process.env.MANDAI_FONTS_BASE_URL
+        ? [
+            {
+              source: '/mandai-fonts/:file',
+              destination: `${process.env.MANDAI_FONTS_BASE_URL}/:file`,
+              locale: false as const,
+            },
+          ]
+        : []),
     ];
   },
 };

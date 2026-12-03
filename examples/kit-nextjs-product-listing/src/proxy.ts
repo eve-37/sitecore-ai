@@ -88,9 +88,10 @@ export const config = {
    * 4. /- (Sitecore media)
    * 5. /healthz (Health check)
    * 7. all root files inside /public
+   * 8. /mandai-fonts (rewritten to Experience Edge media in next.config.ts)
    */
   matcher: [
     '/',
-    '/((?!api/|\\.well-known/|sitemap|robots|llms|_next/|healthz|sitecore/api/|-/|favicon.ico|sc_logo.svg|ai/).*)',
+    '/((?!api/|\\.well-known/|sitemap|robots|llms|_next/|healthz|sitecore/api/|-/|favicon.ico|sc_logo.svg|ai/|mandai-fonts/).*)',
   ],
 };

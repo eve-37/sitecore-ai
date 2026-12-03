@@ -152,7 +152,7 @@ const SlideText = ({
         {showCta && f.ctaLink && (
           <CompatibleLink
             field={f.ctaLink}
-            className="pointer-events-auto relative z-[3] inline-block min-h-12 min-w-[190px] rounded-[30px] bg-[#fc0] px-6 py-[1.063rem] text-center text-base font-bold capitalize leading-6 text-[#003400] transition-colors hover:bg-[#ffe88e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="pointer-events-auto relative z-[3] inline-block min-h-12 min-w-[190px] rounded-[30px] bg-[#fc0] px-6 py-[1.063rem] text-center font-[family-name:var(--primary-font-bold)] text-base font-bold capitalize leading-6 text-[#003400] transition-colors hover:bg-[#ffe88e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
         )}
       </div>

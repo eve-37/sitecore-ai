@@ -1,0 +1,456 @@
+/*
+ * Mandai WRS base styles, ported from AEM (wrs-aem clientlib-site, "Mandai Style" / .wrs-style).
+ *
+ * Scope: only pages whose root carries `.wrs-style` (set in src/Layout.tsx for the mandai-wrs site).
+ * Patina and the other sites on this head app are not affected.
+ *
+ * Font files live in the Sitecore Media Library (/sitecore/media library/Project/mandai/mandai-wrs/fonts),
+ * not in git: they are licensed. `/mandai-fonts/*` is rewritten to Experience Edge in next.config.ts
+ * (env MANDAI_FONTS_BASE_URL). Poppins is loaded with next/font/google in src/Layout.tsx (--font-poppins).
+ *
+ * Font family names match AEM so CSS ported from AEM later keeps working.
+ */
+
+/* ---------- Font faces ---------- */
+
+@font-face {
+  font-family: 'Value-Serif-Regular';
+  src: url('/mandai-fonts/MandaiValueSerif-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Value-Serif-Bold';
+  src: url('/mandai-fonts/MandaiValueSerif-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Icon fonts (share the .icon-* glyph classes below) */
+@font-face {
+  font-family: 'wrs-icon';
+  src: url('/mandai-fonts/wrs-icon.woff') format('woff');
+  font-display: block;
+}
+@font-face {
+  font-family: 'mandai-icon';
+  src: url('/mandai-fonts/mandai-icon.woff2') format('woff2');
+  font-display: block;
+}
+
+/* Font Awesome 4 (.fa) */
+@font-face {
+  font-family: 'FontAwesome';
+  src: url('/mandai-fonts/fontawesome-webfont.woff2') format('woff2');
+  font-display: block;
+}
+/* Font Awesome 5 Free */
+@font-face {
+  font-family: 'Font Awesome 5 Free';
+  src: url('/mandai-fonts/fa5-free-regular-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Font Awesome 5 Free';
+  src: url('/mandai-fonts/fa5-free-solid-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Font Awesome 5 Brands';
+  src: url('/mandai-fonts/fa5-free-brands-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+/* Font Awesome 5 Pro (AEM's final cascade uses Pro for .fas/.far/.fal/.fad) */
+@font-face {
+  font-family: 'Font Awesome 5 Pro';
+  src: url('/mandai-fonts/fa5-pro-light-300.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Font Awesome 5 Pro';
+  src: url('/mandai-fonts/fa5-pro-regular-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Font Awesome 5 Pro';
+  src: url('/mandai-fonts/fa5-pro-solid-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Font Awesome 5 Duotone';
+  src: url('/mandai-fonts/fa5-pro-duotone-900.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Display fonts (campaign / park-specific styles in AEM) */
+@font-face {
+  font-family: 'Atrament-Regular';
+  src: url('/mandai-fonts/Atrament-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atrament-Bold';
+  src: url('/mandai-fonts/Atrament-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AvenirNext-Medium';
+  src: url('/mandai-fonts/AvenirNext-Medium.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AvenirNext-DemiBold';
+  src: url('/mandai-fonts/AvenirNext-DemiBold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CaveatBrush-Regular';
+  src: url('/mandai-fonts/CaveatBrush-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'mei-a-Regular';
+  src: url('/mandai-fonts/mei-a-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Colour tokens (Tailwind: bg-mandai-yellow, text-mandai-green-dark, ...) ---------- */
+
+@theme {
+  --color-mandai-yellow: #fc0;
+  --color-mandai-yellow-light: #ffe88e;
+  --color-mandai-green-dark: #003400;
+  --color-mandai-green: #01722f;
+  --color-mandai-green-bright: #009b4d;
+  --color-mandai-olive: #999a28;
+  --color-mandai-olive-dark: #6a6b00;
+  --color-mandai-charcoal: #202721;
+  --color-mandai-teal-dark: #04323f;
+  --color-mandai-cream: #faf5e9;
+  --color-mandai-sand: #fbebce;
+  --color-mandai-stone: #d2cbbb;
+  --color-mandai-red: #ca1818;
+}
+
+/* ---------- Font variables ----------
+ * Unlayered on purpose: next/font sets --font-body/--font-heading/--font-accent with an unlayered class on the
+ * same element, so this needs two classes to win. Only custom properties here, so Tailwind utilities are unaffected.
+ */
+.main-layout.wrs-style {
+  --primary-font-regular: 'Value-Serif-Regular', 'Georgia', sans-serif;
+  --primary-font-bold: 'Value-Serif-Bold', 'Georgia', sans-serif;
+  /* AEM used one family per weight (Poppins-Regular/-Medium/-Bold); next/font gives one family, so set the weight too. */
+  --secondary-font-regular: var(--font-poppins), Arial, sans-serif;
+  --secondary-font-medium: var(--font-poppins), Arial, sans-serif;
+  --secondary-font-bold: var(--font-poppins), Arial, sans-serif;
+
+  /* Point the kit's font variables at Mandai fonts, so kit components on Mandai pages match too. */
+  --font-body: var(--primary-font-regular);
+  --font-heading: var(--primary-font-regular);
+  --font-accent: var(--primary-font-bold);
+}
+
+/* ---------- Base styles ----------
+ * In the base layer, so component Tailwind classes (e.g. the masthead's own sizes) still win.
+ */
+@layer base {
+  .wrs-style {
+    background-color: #faf5e9;
+    font-family: var(--primary-font-regular);
+  }
+
+  .wrs-style :is(h1, h2, h3, h4, h5, h6, .heading-7) {
+    font-family: var(--primary-font-regular);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .wrs-style h1 {
+    font-size: 2.96rem;
+    color: #6a6b00;
+  }
+  .wrs-style h2 {
+    font-size: 2.498rem;
+    color: #6a6b00;
+  }
+  .wrs-style h3 {
+    font-size: 1.85rem;
+    padding-bottom: 10px;
+  }
+  .wrs-style h4 {
+    font-size: 1.573rem;
+  }
+  .wrs-style h5 {
+    font-size: 1.295rem;
+  }
+  .wrs-style h6 {
+    font-size: 1.018rem;
+  }
+  .wrs-style .heading-7 {
+    font-size: 0.833rem;
+  }
+
+  /* Yellow pill buttons */
+  .wrs-style .md-button,
+  .wrs-style .md-button-big {
+    display: inline-block;
+    font-family: var(--primary-font-bold);
+    font-weight: 700;
+    background-color: #fc0;
+    color: #003400;
+    text-align: center;
+    text-transform: capitalize;
+    border: none;
+    outline: 0;
+  }
+  .wrs-style .md-button {
+    min-width: 143px;
+    padding: 12.5px 20px;
+    border-radius: 22.5px;
+    font-size: 16px;
+    line-height: 21px;
+  }
+  .wrs-style .md-button-big {
+    min-width: 190px;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    line-height: 24px;
+  }
+
+  /* Rectangular buttons */
+  .wrs-style .btn {
+    border-radius: 2px;
+  }
+  .wrs-style .btn.btn-primary,
+  .wrs-style .btn.btn-secondary {
+    color: #fff;
+    font-family: var(--primary-font-regular);
+    font-size: 1.11rem;
+    font-weight: 500;
+    line-height: 3.125rem;
+    min-width: 12.5rem;
+    min-height: 3.125rem;
+    padding: 0 1.25rem;
+  }
+  .wrs-style .btn.btn-primary {
+    background: #999a28;
+  }
+  .wrs-style .btn.btn-secondary {
+    background: #04323f;
+  }
+
+  /* ---------- Icons (nested under .wrs-style so other sites are untouched) ---------- */
+
+  .wrs-style {
+    .wrs-icon {
+      font-family: 'wrs-icon' !important;
+      speak: none;
+      font-style: normal;
+      font-weight: 400;
+      font-variant: normal;
+      text-transform: none;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .mandai-icon {
+      display: inline-block;
+      font-family: 'mandai-icon' !important;
+      font-weight: 400;
+      font-style: normal;
+      font-variant: normal;
+      text-rendering: auto;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Glyphs shared by .wrs-icon and .mandai-icon (all 39 standalone .icon-* rules from AEM style.css) */
+    .icon-add-on:before {
+      content: '\e903';
+    }
+    .icon-arrow-back:before {
+      content: '\e90e';
+    }
+    .icon-arrow-next:before {
+      content: '\e90c';
+    }
+    .icon-arrow-sm-back:before {
+      content: '\e90f';
+    }
+    .icon-arrow-sm-next:before {
+      content: '\e910';
+    }
+    .icon-bird-feet:before {
+      content: '\e90a';
+    }
+    .icon-calendar:before {
+      content: '\e012';
+    }
+    .icon-card:before {
+      content: '\e007';
+    }
+    .icon-circle-slide:before {
+      content: '\e90d';
+    }
+    .icon-close:before {
+      content: '\e011';
+    }
+    .icon-copy:before {
+      content: '\e911';
+    }
+    .icon-directions:before {
+      content: '\e006';
+    }
+    .icon-dot-river:before {
+      content: '\e90b';
+    }
+    .icon-external-link:before {
+      content: '\e005';
+    }
+    .icon-filter:before {
+      content: '\e010';
+    }
+    .icon-globe:before {
+      content: '\e014';
+    }
+    .icon-group-320:before {
+      content: '\e004';
+    }
+    .icon-humon:before {
+      content: '\e901';
+    }
+    .icon-involved:before {
+      content: '\e900';
+    }
+    .icon-location:before {
+      content: '\e003';
+    }
+    .icon-map:before {
+      content: '\e002';
+    }
+    .icon-members:before {
+      content: '\e013';
+    }
+    .icon-membership:before {
+      content: '\e904';
+    }
+    .icon-mute:before {
+      content: '\e00f';
+    }
+    .icon-night-feet:before {
+      content: '\e907';
+    }
+    .icon-notice:before {
+      content: '\e00a';
+    }
+    .icon-parking:before {
+      content: '\e902';
+    }
+    .icon-pause:before {
+      content: '\e00e';
+    }
+    .icon-play:before {
+      content: '\e00d';
+    }
+    .icon-promotion:before {
+      content: '\e009';
+    }
+    .icon-reset:before {
+      content: '\e00c';
+    }
+    .icon-search:before {
+      content: '\e00b';
+    }
+    .icon-ticket2:before {
+      content: '\e906';
+    }
+    .icon-ticket:before {
+      content: '\e905';
+    }
+    .icon-time:before {
+      content: '\e001';
+    }
+    .icon-unmute:before {
+      content: '\e000';
+    }
+    .icon-warning:before {
+      content: '\e008';
+    }
+    .icon-zoo-feet-left:before {
+      content: '\e909';
+    }
+    .icon-zoo-feet-right:before {
+      content: '\e908';
+    }
+
+    /* Font Awesome base classes only; add glyph classes per component when needed. */
+    .fa,
+    .fas,
+    .far,
+    .fal,
+    .fab,
+    .fad {
+      display: inline-block;
+      font-style: normal;
+      font-variant: normal;
+      text-rendering: auto;
+      line-height: 1;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .fa {
+      font-family: 'FontAwesome';
+    }
+    .fas {
+      font-family: 'Font Awesome 5 Pro';
+      font-weight: 900;
+    }
+    .far {
+      font-family: 'Font Awesome 5 Pro';
+      font-weight: 400;
+    }
+    .fal {
+      font-family: 'Font Awesome 5 Pro';
+      font-weight: 300;
+    }
+    .fab {
+      font-family: 'Font Awesome 5 Brands';
+      font-weight: 400;
+    }
+    .fad {
+      position: relative;
+      font-family: 'Font Awesome 5 Duotone';
+      font-weight: 900;
+    }
+  }
+}

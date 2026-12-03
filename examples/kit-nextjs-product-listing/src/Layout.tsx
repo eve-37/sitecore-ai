@@ -6,7 +6,7 @@ import { Field, ImageField, Page, AppPlaceholder } from '@sitecore-content-sdk/n
 import Scripts from 'src/Scripts';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import Providers from 'src/Providers';
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { IBM_Plex_Sans, IBM_Plex_Mono, Poppins } from 'next/font/google';
 import localFont from 'next/font/local';
 import { DesignLibraryApp } from '@sitecore-content-sdk/nextjs';
 import componentMap from '.sitecore/component-map';
@@ -41,6 +41,18 @@ const accent = IBM_Plex_Mono({
   display: 'swap',
   preload: true,
 });
+
+// Mandai WRS secondary font (AEM Poppins-Regular/-Medium/-Bold). Not preloaded: only Mandai pages use it.
+const poppins = Poppins({
+  weight: ['400', '500', '700'],
+  variable: '--font-poppins',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  preload: false,
+});
+
+/** Sites that get the ported Mandai styles (src/assets/styles/mandai.css). */
+const MANDAI_WRS_SITE = 'mandai-wrs';
 
 // tailwindcss-safelist
 // !py-4
@@ -83,7 +95,9 @@ const Layout = ({ page, baseUrl: baseUrlProp }: LayoutProps): JSX.Element => {
   const isPartialDesignEditing = route?.templateName === 'Partial Design';
   const mainClassPartialDesignEditing = isPartialDesignEditing ? 'partial-editing-mode' : '';
   const mainClassPageEditing = isEditing ? 'editing-mode' : 'prod-mode';
-  const classNamesMain = `${mainClassPageEditing} ${mainClassPartialDesignEditing} ${accent.variable} ${body.variable} ${heading.variable} main-layout`;
+  const siteName = page.siteName ?? layout.sitecore.context?.site?.name;
+  const mandaiClasses = siteName === MANDAI_WRS_SITE ? `wrs-style ${poppins.variable}` : '';
+  const classNamesMain = `${mainClassPageEditing} ${mainClassPartialDesignEditing} ${accent.variable} ${body.variable} ${heading.variable} ${mandaiClasses} main-layout`;
 
   // Generate JSON-LD structured data for Organization and WebSite (use request-derived baseUrl when provided)
   const baseUrl = baseUrlProp ?? process.env.NEXT_PUBLIC_SITE_URL ?? '';
