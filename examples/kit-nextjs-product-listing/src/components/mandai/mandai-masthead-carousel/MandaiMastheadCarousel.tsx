@@ -72,13 +72,17 @@ const SlideText = ({
   const showCta =
     Boolean(f.ctaLink) && (isEditing || Boolean(linkHref(f.ctaLink) || f.ctaLink?.value?.text));
   const countdownEnd = isChecked(f.showCountdown) ? parseSitecoreDate(f.countdownEnd?.value) : null;
+  // As in AEM, filled text always shows; the empty edit placeholder only when the countdown is on.
+  const showCountdownDescription =
+    Boolean(f.countdownDescription) &&
+    (Boolean(f.countdownDescription?.value) || (isEditing && isChecked(f.showCountdown)));
 
   if (
     !show(f.heading) &&
     !show(f.subheading) &&
     !showCta &&
     countdownEnd === null &&
-    !show(f.countdownDescription)
+    !showCountdownDescription
   ) {
     return null;
   }
@@ -129,7 +133,7 @@ const SlideText = ({
           />
         )}
 
-        {show(f.countdownDescription) && f.countdownDescription && (
+        {showCountdownDescription && f.countdownDescription && (
           <Text
             tag="span"
             field={f.countdownDescription}

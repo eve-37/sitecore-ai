@@ -26,7 +26,9 @@ jest.mock('@sitecore-content-sdk/nextjs', () => ({
     field?: { value?: string };
     tag?: string;
     className?: string;
-  }) => (field?.value ? React.createElement(Tag, { className }, field.value) : null),
+  }) =>
+    // Like Page builder: an empty field still renders, with a placeholder.
+    field ? React.createElement(Tag, { className }, field.value || '[No text in field]') : null,
 }));
 
 jest.mock('@/components/content-sdk/CompatibleLink', () => ({
@@ -270,6 +272,43 @@ describe('MandaiMastheadCarousel', () => {
     expect(screen.getByRole('heading', { name: 'Two' })).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Next slide' })).not.toBeInTheDocument();
     expect(screen.getByText(/Slide 1 of 2/)).toBeInTheDocument();
+  });
+
+  it('shows the empty countdown description in Page builder only when the countdown is on', () => {
+    const { rerender } = render(
+      <Mod.Default
+        {...makeProps(
+          { slides: [imageSlide('a', 'Off', { countdownDescription: text('') })] },
+          { isEditing: true }
+        )}
+      />
+    );
+    expect(screen.queryByText('[No text in field]')).not.toBeInTheDocument();
+
+    rerender(
+      <Mod.Default
+        {...makeProps(
+          {
+            slides: [
+              imageSlide('a', 'On', { showCountdown: checked, countdownDescription: text('') }),
+            ],
+          },
+          { isEditing: true }
+        )}
+      />
+    );
+    expect(screen.getByText('[No text in field]')).toBeInTheDocument();
+  });
+
+  it('shows a filled countdown description even with the countdown off, as AEM did', () => {
+    render(
+      <Mod.Default
+        {...makeProps({
+          slides: [imageSlide('a', 'Text', { countdownDescription: text('Opening soon') })],
+        })}
+      />
+    );
+    expect(screen.getByText('Opening soon')).toBeInTheDocument();
   });
 
   it('exports the two height variants', () => {
