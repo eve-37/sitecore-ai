@@ -19,6 +19,7 @@ import {
   mediaTypeOf,
   parseSitecoreDate,
 } from './masthead-media.util';
+import { serif } from '../shared/mandai-shared.util';
 import type {
   MandaiMastheadCarouselProps,
   MandaiMastheadMediaType,
@@ -120,7 +121,10 @@ const SlideText = ({
           <Text
             tag="h1"
             field={f.heading}
-            className="mb-[0.938rem] text-[4.375rem] font-bold leading-[4.625rem] text-[#fc0] max-[1440px]:text-[3.75rem] max-[1440px]:leading-[4.375rem] max-[992px]:text-[2.25rem] max-[992px]:leading-[2.5rem]"
+            className={cn(
+              serif,
+              'mb-[0.938rem] text-[4.375rem] font-bold leading-[4.625rem] text-[#fc0] max-[1440px]:text-[3.75rem] max-[1440px]:leading-[4.375rem] max-[992px]:text-[2.25rem] max-[992px]:leading-[2.5rem]'
+            )}
           />
         )}
 
@@ -145,14 +149,20 @@ const SlideText = ({
           <Text
             tag="span"
             field={f.subheading}
-            className="mb-5 block w-full text-[1.25rem] font-bold leading-[1.625rem] text-[#fbebce] max-[480px]:text-[1.125rem] max-[480px]:leading-[1.375rem]"
+            className={cn(
+              serif,
+              'mb-5 block w-full text-[1.25rem] font-bold leading-[1.625rem] text-[#fbebce] max-[480px]:text-[1.125rem] max-[480px]:leading-[1.375rem]'
+            )}
           />
         )}
 
         {showCta && f.ctaLink && (
           <CompatibleLink
             field={f.ctaLink}
-            className="pointer-events-auto relative z-[3] inline-block min-h-12 min-w-[190px] rounded-[30px] bg-[#fc0] px-6 py-[1.063rem] text-center text-base font-bold capitalize leading-6 text-[#003400] transition-colors hover:bg-[#ffe88e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className={cn(
+              serif,
+              'pointer-events-auto relative z-[3] inline-block min-h-12 min-w-[190px] rounded-[30px] bg-[#fc0] px-6 py-[1.063rem] text-center text-base font-bold capitalize leading-6 text-[#003400] transition-colors hover:bg-[#ffe88e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
+            )}
           />
         )}
       </div>
@@ -270,7 +280,7 @@ const EditingView = ({
  * ------------------------------------------------------------------------------------- */
 
 const arrowBtn =
-  'pointer-events-auto absolute top-1/2 flex h-16 w-12 -translate-y-1/2 items-center justify-center text-white opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#fc0]';
+  'pointer-events-auto absolute top-1/2 flex h-16 w-12 -translate-y-1/2 items-center justify-center text-[#fc0] opacity-90 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#fc0]';
 
 const MandaiMastheadCarousel = ({
   props,
