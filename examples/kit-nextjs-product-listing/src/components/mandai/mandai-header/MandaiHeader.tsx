@@ -21,6 +21,18 @@ import type { MandaiHeaderFields, MandaiHeaderProps, MandaiNavItem } from './man
 
 const COLUMN_KEYS = [1, 2, 3, 4] as const;
 
+/*
+ * The kit's Layout wraps `headless-header` in a `lg:fixed` <header> with a negative bottom
+ * margin on mobile (made for headers that overlay the hero). Mandai's header sits above the
+ * content instead, so while this component is on the page the wrapper becomes a plain
+ * sticky bar, and --header-height is set for the masthead's height calculation.
+ */
+const LAYOUT_FIX = `
+header:has([data-component="MandaiHeader"]) { position: sticky !important; top: 0; margin-bottom: 0 !important; }
+:root:has([data-component="MandaiHeader"]) { --header-height: 64px; }
+@media (min-width: 1024px) { :root:has([data-component="MandaiHeader"]) { --header-height: 150px; } }
+`;
+
 const hasMegaMenu = (item: MandaiNavItem, isEditing: boolean): boolean => {
   const f = item.fields ?? {};
   if (isEditing) return true;
@@ -346,6 +358,7 @@ const MandaiHeader = ({ props }: { props: MandaiHeaderProps }): JSX.Element => {
       )}
       onMouseLeave={scheduleClose}
     >
+      <style dangerouslySetInnerHTML={{ __html: LAYOUT_FIX }} />
       {/* ---------- Desktop ---------- */}
       <div className="mx-auto hidden max-w-[1200px] px-6 lg:block xl:px-0">
         <div className="grid h-[74px] grid-cols-[1fr_auto_1fr] items-center">
