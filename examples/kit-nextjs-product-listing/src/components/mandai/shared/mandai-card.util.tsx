@@ -1,0 +1,91 @@
+import type { JSX } from 'react';
+import { Text } from '@sitecore-content-sdk/nextjs';
+import { cn } from '@/lib/utils';
+import { Default as ImageWrapper } from '@/components/image/ImageWrapper.dev';
+import { CompatibleLink } from '@/components/content-sdk/CompatibleLink';
+import { hasValue, linkHref, serif, type MandaiCardItem } from './mandai-shared.util';
+
+/**
+ * Rounded image card with the title over a dark gradient at the bottom
+ * ("What's New" and "Mandai-Exclusive Experiences" on mandai.com).
+ */
+export const MandaiImageCard = ({
+  card,
+  isEditing,
+  className,
+  sizes = '(min-width: 768px) 460px, 85vw',
+}: {
+  card: MandaiCardItem;
+  isEditing: boolean;
+  className?: string;
+  sizes?: string;
+}): JSX.Element => {
+  const f = card.fields ?? {};
+  const href = linkHref(f.link);
+
+  const body = (
+    <>
+      <ImageWrapper
+        image={f.image}
+        wrapperClass="absolute inset-0"
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+        sizes={sizes}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.65)_100%)]"
+      />
+      <div className="absolute inset-x-0 bottom-0 p-6">
+        {(isEditing || hasValue(f.title)) && f.title && (
+          <Text
+            tag="h3"
+            field={f.title}
+            className={cn(
+              serif,
+              'm-0 text-[1.375rem] font-bold leading-tight text-[#fbebce] md:text-[1.625rem]'
+            )}
+          />
+        )}
+        {(isEditing || hasValue(f.text)) && f.text && (
+          <Text
+            tag="p"
+            field={f.text}
+            className={cn(serif, 'mb-0 mt-1 text-base leading-snug text-[#fbebce]')}
+          />
+        )}
+      </div>
+    </>
+  );
+
+  const shell = cn(
+    'group relative block aspect-[3/2] w-full overflow-hidden rounded-[20px] bg-[#1d3d1d]',
+    'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fc0]',
+    className
+  );
+
+  if (isEditing) {
+    return (
+      <div className={shell}>
+        {body}
+        {f.link && (
+          <div className="absolute right-3 top-3 rounded bg-white/[85%] px-2 py-1 text-xs text-black">
+            Link: <CompatibleLink field={f.link} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return href ? (
+    <a
+      href={href}
+      target={f.link?.value?.target || undefined}
+      rel={f.link?.value?.target === '_blank' ? 'noopener noreferrer' : undefined}
+      className={shell}
+    >
+      {body}
+    </a>
+  ) : (
+    <div className={shell}>{body}</div>
+  );
+};
