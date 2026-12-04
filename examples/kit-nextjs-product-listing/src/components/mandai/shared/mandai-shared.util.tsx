@@ -65,6 +65,27 @@ export type MandaiTeaserItem = ReferencedItem<{
   link?: LinkField;
 }>;
 
+/**
+ * /sitecore/templates/Project/mandai/MandaiSocialLink - one round social icon in the footer.
+ * `icon` is a single-colour image used as a mask, so it takes the text colour (cream, green on
+ * hover); `qrImage` (WeChat, Xiaohongshu, TikTok, Douyin) pops up above the icon on hover/focus.
+ */
+export type MandaiSocialLinkItem = ReferencedItem<{
+  title?: Field<string>;
+  link?: LinkField;
+  icon?: ImageField;
+  qrImage?: ImageField;
+}>;
+
+/**
+ * /sitecore/templates/Project/mandai/MandaiFooterColumn - footer heading with a list of links
+ * (Rich Text bulleted list of links; links opening in a new tab get an external-link icon).
+ */
+export type MandaiFooterColumnItem = ReferencedItem<{
+  title?: Field<string>;
+  links?: RichTextField;
+}>;
+
 export const hasValue = (f?: { value?: unknown }): boolean => Boolean(f?.value);
 
 export const linkHref = (l?: LinkField): string => l?.value?.href ?? '';
@@ -140,3 +161,24 @@ export const pillButton = [
   serif,
   'inline-flex min-h-12 items-center justify-center rounded-[30px] bg-[#fc0] px-4 py-3 text-base font-bold leading-6 text-[#003400] no-underline transition-colors hover:bg-[#ffe88e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003400]',
 ].join(' ');
+
+/**
+ * Single-colour icon drawn from an image (PNG/SVG) as a CSS mask, so it takes the current text
+ * colour and can change colour on hover.
+ */
+export const MaskIcon = ({ src, className }: { src: string; className?: string }): JSX.Element => (
+  <span
+    aria-hidden="true"
+    className={['inline-block bg-current', className ?? ''].join(' ')}
+    style={{
+      maskImage: `url("${src}")`,
+      WebkitMaskImage: `url("${src}")`,
+      maskSize: 'contain',
+      WebkitMaskSize: 'contain',
+      maskRepeat: 'no-repeat',
+      WebkitMaskRepeat: 'no-repeat',
+      maskPosition: 'center',
+      WebkitMaskPosition: 'center',
+    }}
+  />
+);

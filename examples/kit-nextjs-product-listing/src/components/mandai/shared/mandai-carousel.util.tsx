@@ -299,3 +299,95 @@ export const FocusCarousel = ({
     </div>
   );
 };
+
+/* ------------------------------------------------------------------------------------------
+ * QuoteCarousel
+ * --------------------------------------------------------------------------------------- */
+
+/**
+ * One slide at a time, infinite, 500ms ease, yellow chevrons ("md-quote-carousel" on mandai.com).
+ * All slides share the height of the tallest one, so the section does not jump between quotes.
+ * Arrows sit outside the 1180px track from 1440px and at the edges below.
+ */
+export const QuoteCarousel = ({
+  children,
+  label,
+  isEditing,
+}: {
+  children: ReactNode;
+  label: string;
+  isEditing: boolean;
+}): JSX.Element => {
+  const slides = Children.toArray(children);
+  const n = slides.length;
+  const reduced = useMedia('(prefers-reduced-motion: reduce)', false);
+  const loop = n > 1;
+  const { index, animate, go, onSettled } = useLoop(n, loop);
+  const swipe = useSwipe((d) => loop && go(d));
+
+  if (isEditing) {
+    return <EditingGrid slides={slides} className="flex-col" slideClassName="w-full" />;
+  }
+
+  const rendered = loop ? [...slides, ...slides, ...slides] : slides;
+  const arrow =
+    'absolute top-1/2 z-[2] flex h-8 w-[18px] -translate-y-1/2 items-center justify-center text-[#fc0] min-[992px]:h-10 min-[992px]:w-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fc0]';
+
+  return (
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={label}
+      className="relative ml-5 w-[calc(100%-60px)] max-w-[1180px] min-[992px]:mx-auto min-[992px]:w-[calc(100%-100px)]"
+    >
+      <div className="overflow-hidden">
+        <ul
+          aria-live="polite"
+          onTransitionEnd={(e) => e.target === e.currentTarget && onSettled()}
+          {...swipe}
+          className={cn(
+            'm-0 flex list-none touch-pan-y p-0',
+            animate && !reduced && 'transition-transform duration-500 ease-[ease]'
+          )}
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {rendered.map((s, i) => {
+            const active = i === index;
+            const isClone = loop && (i < n || i >= 2 * n);
+            return (
+              <li
+                key={i}
+                aria-hidden={!active || undefined}
+                inert={!active}
+                aria-roledescription={isClone ? undefined : 'slide'}
+                className="w-full shrink-0"
+              >
+                {s}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      {loop && (
+        <>
+          <button
+            type="button"
+            aria-label="Previous"
+            onClick={() => go(-1)}
+            className={cn(arrow, 'left-0 min-[1440px]:left-[-58px]')}
+          >
+            <ChevronIcon direction="left" className="h-full w-full" strokeWidth={2.5} />
+          </button>
+          <button
+            type="button"
+            aria-label="Next"
+            onClick={() => go(1)}
+            className={cn(arrow, 'right-0 min-[1440px]:right-[-58px]')}
+          >
+            <ChevronIcon className="h-full w-full" strokeWidth={2.5} />
+          </button>
+        </>
+      )}
+    </div>
+  );
+};
