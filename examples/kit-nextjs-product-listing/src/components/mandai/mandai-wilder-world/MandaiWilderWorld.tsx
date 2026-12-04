@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { NoDataFallback } from '@/utils/NoDataFallback';
 import { Default as ImageWrapper } from '@/components/image/ImageWrapper.dev';
 import { CompatibleLink } from '@/components/content-sdk/CompatibleLink';
-import { MandaiCarousel } from '../shared/mandai-carousel.util';
+import { FocusCarousel } from '../shared/mandai-carousel.util';
 import { MandaiImageCard } from '../shared/mandai-card.util';
 import {
   ChevronIcon,
@@ -18,9 +18,10 @@ import type { MandaiWilderWorldProps } from './mandai-wilder-world.props';
 
 /**
  * MandaiWilderWorld
- * "A Wilder World Awaits" on mandai.com: heading + intro, a row of full-bleed image panels
- * (title, chevron and blurb over a dark gradient; the text lifts on hover), then the
- * "Mandai-Exclusive Experiences" carousel led by a dark-green "View All" card.
+ * "A Wilder World Awaits" on mandai.com: heading + intro, square image tiles (4 across on
+ * desktop, 2 x 2 with titles only on mobile, no hover effect), then the "Mandai-Exclusive
+ * Experiences" looping carousel (current card full size, the next ones at 69% and half
+ * opacity) led by a dark-green "View All" card.
  */
 
 const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }): JSX.Element => {
@@ -31,22 +32,22 @@ const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }
       <ImageWrapper
         image={f.image}
         wrapperClass="absolute inset-0"
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+        className="h-full w-full object-cover"
+        sizes="(min-width: 1024px) 25vw, 50vw"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_35%,rgba(0,0,0,0.8)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_61%,rgba(0,0,0,1)_100%)]"
       />
-      <div className="absolute inset-x-0 bottom-0 p-5 pb-8 transition-transform duration-300 group-hover:-translate-y-6 group-focus-visible:-translate-y-6 motion-reduce:transition-none">
+      <div className="absolute inset-x-0 bottom-0 px-[10px] pb-[14px] md:pb-5 md:pl-[23px] md:pr-[26px]">
         {f.title && (isEditing || hasValue(f.title)) && (
-          <span className="flex items-center gap-1.5 text-white">
+          <span className="flex items-center gap-1 text-white">
             <Text
               tag="h3"
               field={f.title}
-              className={cn(serif, 'm-0 text-[1.375rem] font-bold leading-tight')}
+              className={cn(serif, 'm-0 text-[16px] font-bold leading-tight md:text-[21px]')}
             />
-            <ChevronIcon className="h-5 w-5" strokeWidth={2.5} />
+            <ChevronIcon className="h-4 w-4 md:h-5 md:w-5" strokeWidth={2.5} />
           </span>
         )}
         {f.text && (isEditing || hasValue(f.text)) && (
@@ -55,7 +56,8 @@ const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }
             field={f.text}
             className={cn(
               serif,
-              'mb-0 mt-2 text-base leading-[1.55] text-white md:text-[1.0625rem]'
+              'mb-0 mt-2 text-[16px] leading-[1.3] text-white xl:text-[20px]',
+              isEditing ? 'block' : 'hidden md:block'
             )}
           />
         )}
@@ -68,7 +70,7 @@ const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }
     </>
   );
   const shell =
-    'group relative block h-[300px] overflow-hidden bg-[#1d3d1d] sm:h-[330px] focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#fc0]';
+    'relative block aspect-square overflow-hidden bg-[#1d3d1d] focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#fc0]';
   return href && !isEditing ? (
     <a href={href} className={shell}>
       {inner}
@@ -97,7 +99,7 @@ const ViewAllCard = ({
             field={fields.viewAllTitle}
             className={cn(
               serif,
-              'm-0 text-[1.5rem] font-bold leading-tight text-[#fbebce] group-hover:underline md:text-[1.625rem]'
+              'm-0 text-[1.5rem] font-bold leading-tight text-[#fbebce] md:text-[26px]'
             )}
           />
           <CircleArrow tone="yellow" className="mt-0.5" />
@@ -121,7 +123,7 @@ const ViewAllCard = ({
     </>
   );
   const shell =
-    'group block w-full rounded-[20px] bg-[#003400] p-6 pb-9 lg:w-[370px] lg:shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#003400]';
+    'group relative z-10 block w-full rounded-[20px] bg-[#003400] p-5 pb-8 lg:w-[380px] lg:shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#003400]';
   return href && !isEditing ? (
     <a href={href} className={shell}>
       {content}
@@ -175,7 +177,7 @@ export const Default = (props: MandaiWilderWorldProps): JSX.Element => {
       </div>
 
       {panels.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 bg-[#faf4e6] px-2 lg:grid-cols-4 lg:px-0">
           {panels.map((p, i) => (
             <Panel key={p.id ?? i} item={p} isEditing={isEditing} />
           ))}
@@ -189,18 +191,18 @@ export const Default = (props: MandaiWilderWorldProps): JSX.Element => {
       )}
 
       {showExperiences && (
-        <div className="bg-[#fbebce] px-4 pb-16 pt-14 md:pb-24 md:pt-20">
+        <div className="overflow-hidden bg-[#fbebce] pb-16 pt-14 md:pb-24 md:pt-20">
           {fields.experiencesHeading && (isEditing || hasValue(fields.experiencesHeading)) && (
             <Text
               tag="h2"
               field={fields.experiencesHeading}
               className={cn(
                 serif,
-                'm-0 mb-10 text-center text-[2.25rem] font-bold leading-[1.15] text-[#003400] md:mb-14 md:text-[3.125rem]'
+                'm-0 mb-10 px-4 text-center text-[2.25rem] font-bold leading-[1.15] text-[#003400] md:mb-14 md:text-[3.125rem]'
               )}
             />
           )}
-          <div className="mx-auto flex max-w-[1150px] flex-col gap-6 lg:flex-row lg:items-start">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-[1160px] flex-col gap-5 lg:flex-row lg:items-start">
             <ViewAllCard fields={fields} isEditing={isEditing} />
             <div className="min-w-0 flex-1">
               {experiences.length === 0 ? (
@@ -210,22 +212,19 @@ export const Default = (props: MandaiWilderWorldProps): JSX.Element => {
                   </p>
                 )
               ) : (
-                <MandaiCarousel
+                <FocusCarousel
                   label={fields.experiencesHeading?.value || 'Experiences'}
                   isEditing={isEditing}
-                  arrows="below"
-                  trackClassName="gap-5"
-                  slideClassName="w-[min(80vw,420px)]"
                 >
                   {experiences.map((c, i) => (
                     <MandaiImageCard
                       key={c.id ?? i}
                       card={c}
                       isEditing={isEditing}
-                      sizes="(min-width: 768px) 420px, 80vw"
+                      sizes="(min-width: 1024px) 470px, 85vw"
                     />
                   ))}
-                </MandaiCarousel>
+                </FocusCarousel>
               )}
             </div>
           </div>
