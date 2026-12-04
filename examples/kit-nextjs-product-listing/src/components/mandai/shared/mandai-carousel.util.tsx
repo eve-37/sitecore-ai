@@ -9,9 +9,9 @@ import { ChevronIcon } from './mandai-shared.util';
  * Looping carousels that copy mandai.com's slick settings:
  * - LoopCarousel  ("What's New"): 2 cards (1 below 768px) in the middle, neighbours peeking
  *   in at 20% opacity, yellow chevrons outside the cards, 500ms ease, infinite.
- * - FocusCarousel ("Mandai-Exclusive Experiences"): one full-size current card, the following
- *   cards shrunk to 69% at 50% opacity, round buttons under the track on desktop, swipe only
- *   on mobile, infinite.
+ * - FocusCarousel ("Mandai-Exclusive Experiences"): one full-size current card and the next
+ *   card shrunk to 69% at 50% opacity, clipped so nothing else shows; 20px after each card;
+ *   round buttons bottom right on desktop, swipe only on mobile, infinite.
  * Both swipe on touch, respect prefers-reduced-motion, and in Page builder simply wrap so
  * every card stays editable.
  */
@@ -198,6 +198,16 @@ export const LoopCarousel = ({
  * FocusCarousel
  * --------------------------------------------------------------------------------------- */
 
+/** Size of the cards after the current one, as on mandai.com. */
+const FOCUS_SCALE = 0.69;
+/** Space after every card, the same as between the "View All" card and the carousel. */
+const FOCUS_GAP = 20;
+/**
+ * Desktop slide width: the current card plus one shrunk card fill the carousel exactly,
+ * so only those two show: S + 0.69 * (S - gap) = 100%.
+ */
+const FOCUS_SLIDE = `((100% + ${FOCUS_GAP * FOCUS_SCALE}px) / ${1 + FOCUS_SCALE})`;
+
 export const FocusCarousel = ({
   children,
   label,
@@ -220,14 +230,16 @@ export const FocusCarousel = ({
   }
 
   const rendered = loop ? [...slides, ...slides, ...slides] : slides;
-  const width = isDesktop ? 60 : 85;
+  // Mobile/tablet: the current card takes 85% and the next one peeks in.
+  const slideWidth = isDesktop ? `calc${FOCUS_SLIDE}` : '85%';
+  const offset = isDesktop ? `calc(${-index} * ${FOCUS_SLIDE})` : `${-index * 85}%`;
   const roundBtn =
-    'flex h-10 w-10 items-center justify-center rounded-full border border-[#003400] text-[#003400] transition-colors hover:bg-[#003400] hover:text-[#fbebce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003400]';
+    'flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#707070] bg-transparent text-[#003400] hover:border-[#01722f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003400]';
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} className="relative">
-      {/* Hide earlier slides on the left; let the next ones run off to the right. */}
-      <div className="[clip-path:inset(-10px_-100vw_-10px_0)]">
+      {/* Clip both sides so only the current card and the next (shrunk) card are visible. */}
+      <div className="[clip-path:inset(-10px_0_-10px_-10px)]">
         <ul
           aria-live="polite"
           onTransitionEnd={(e) => e.target === e.currentTarget && onSettled()}
@@ -236,7 +248,7 @@ export const FocusCarousel = ({
             'm-0 flex list-none items-start touch-pan-y p-0',
             animate && !reduced && 'transition-transform duration-500 ease-[ease]'
           )}
-          style={{ transform: `translateX(-${index * width}%)` }}
+          style={{ transform: `translateX(${offset})` }}
         >
           {rendered.map((s, i) => {
             const active = i === index;
@@ -248,7 +260,7 @@ export const FocusCarousel = ({
                 inert={!active}
                 aria-roledescription={isClone ? undefined : 'slide'}
                 className="shrink-0"
-                style={{ width: `${width}%` }}
+                style={{ width: slideWidth, paddingRight: FOCUS_GAP }}
               >
                 <div
                   className={cn(
@@ -265,12 +277,13 @@ export const FocusCarousel = ({
         </ul>
       </div>
       {loop && (
-        <div className="mt-5 hidden justify-end gap-6 lg:flex">
+        // Bottom right, in the space under the shrunk card (desktop only, as on mandai.com).
+        <div className="absolute bottom-[10px] right-0 z-[2] hidden gap-6 lg:flex xl:bottom-[35px]">
           <button type="button" aria-label="Previous" onClick={() => go(-1)} className={roundBtn}>
-            <ChevronIcon direction="left" className="h-5 w-5" strokeWidth={1.5} />
+            <ChevronIcon direction="left" className="h-5 w-5" strokeWidth={2} />
           </button>
           <button type="button" aria-label="Next" onClick={() => go(1)} className={roundBtn}>
-            <ChevronIcon className="h-5 w-5" strokeWidth={1.5} />
+            <ChevronIcon className="h-5 w-5" strokeWidth={2} />
           </button>
         </div>
       )}
