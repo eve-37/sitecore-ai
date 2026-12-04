@@ -13,6 +13,14 @@ export const serif =
   "font-[family-name:'Value_Serif','Value-Serif-Regular','Fraunces',Georgia,'Times_New_Roman',serif]";
 export const sans = "font-[family-name:'Poppins','Poppins-Regular',Arial,sans-serif]";
 
+/**
+ * The kit's global CSS sets `* { font-family: var(--font-body) }`, so text without its own font
+ * class (rich text paragraphs, link text, field spans) shows the kit font instead of the one
+ * set on its parent. Put this on a component root so such text inherits (zero specificity, so
+ * explicit font classes still win).
+ */
+export const fontInherit = '[:where(&_*)]:[font-family:inherit]';
+
 /** mandai.com palette. */
 export const mandai = {
   green: '#003400',
