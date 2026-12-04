@@ -140,6 +140,9 @@ import * as MandaiWhatsNew from 'src/components/mandai/mandai-whats-new/MandaiWh
 import * as MandaiQuickLinks from 'src/components/mandai/mandai-quick-links/MandaiQuickLinks';
 import * as MandaiWilderTiles from 'src/components/mandai/mandai-wilder-tiles/MandaiWilderTiles';
 import * as MandaiExperiences from 'src/components/mandai/mandai-experiences/MandaiExperiences';
+import * as MandaiFeatureCarousel from 'src/components/mandai/mandai-feature-carousel/MandaiFeatureCarousel';
+import * as MandaiItineraries from 'src/components/mandai/mandai-itineraries/MandaiItineraries';
+import * as MandaiVisitorGuide from 'src/components/mandai/mandai-visitor-guide/MandaiVisitorGuide';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LogoItem from 'src/components/logo-tabs/LogoItem';
@@ -380,6 +383,9 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MandaiQuickLinks', { ...MandaiQuickLinks }],
   ['MandaiWilderTiles', { ...MandaiWilderTiles }],
   ['MandaiExperiences', { ...MandaiExperiences }],
+  ['MandaiFeatureCarousel', { ...MandaiFeatureCarousel }],
+  ['MandaiItineraries', { ...MandaiItineraries }],
+  ['MandaiVisitorGuide', { ...MandaiVisitorGuide }],
   ['Meteors', { ...Meteors, componentType: 'client' }],
   ['LogoTabs', { ...LogoTabs, componentType: 'client' }],
   ['LogoItem', { ...LogoItem }],
