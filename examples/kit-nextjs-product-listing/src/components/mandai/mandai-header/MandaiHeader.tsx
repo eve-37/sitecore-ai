@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { NoDataFallback } from '@/utils/NoDataFallback';
 import { Default as ImageWrapper } from '@/components/image/ImageWrapper.dev';
 import { CompatibleLink } from '@/components/content-sdk/CompatibleLink';
-import { ChevronIcon, linkHref, sans, serif } from '../shared/mandai-shared.util';
+import { ChevronIcon, fontInherit, linkHref, sans, serif } from '../shared/mandai-shared.util';
 import {
   CloseIcon,
   DesktopPanel,
@@ -349,7 +349,11 @@ const MandaiHeader = ({ props }: { props: MandaiHeaderProps }): JSX.Element => {
     <div
       data-component="MandaiHeader"
       id={params?.RenderingIdentifier}
-      className={cn('component mandai-header relative z-50 w-full bg-[#faf5e9]', params?.styles)}
+      className={cn(
+        'component mandai-header relative z-50 w-full bg-[#faf5e9]',
+        fontInherit,
+        params?.styles
+      )}
     >
       <style dangerouslySetInnerHTML={{ __html: LAYOUT_FIX }} />
 
