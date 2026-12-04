@@ -7,7 +7,8 @@ import { hasValue, linkHref, serif, type MandaiCardItem } from './mandai-shared.
 
 /**
  * Rounded image card with the title over a dark gradient at the bottom
- * ("What's New" and "Mandai-Exclusive Experiences" on mandai.com).
+ * ("What's New" and "Mandai-Exclusive Experiences" on mandai.com). As on mandai.com the
+ * card shows only its title and has no hover effect; the text field is editable in Page builder.
  */
 export const MandaiImageCard = ({
   card,
@@ -28,25 +29,25 @@ export const MandaiImageCard = ({
       <ImageWrapper
         image={f.image}
         wrapperClass="absolute inset-0"
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+        className="h-full w-full object-cover"
         sizes={sizes}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.65)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_45%,rgba(0,0,0,0.8)_100%)]"
       />
-      <div className="absolute inset-x-0 bottom-0 p-6">
+      <div className="absolute inset-x-0 bottom-0 px-[15px] pb-5 md:px-[25px] md:pb-[35px]">
         {(isEditing || hasValue(f.title)) && f.title && (
           <Text
             tag="h3"
             field={f.title}
             className={cn(
               serif,
-              'm-0 text-[1.375rem] font-bold leading-tight text-[#fbebce] md:text-[1.625rem]'
+              'm-0 text-[20px] font-bold leading-[1.2] text-[#fbebce] md:text-[26px]'
             )}
           />
         )}
-        {(isEditing || hasValue(f.text)) && f.text && (
+        {isEditing && f.text && (
           <Text
             tag="p"
             field={f.text}
@@ -58,7 +59,7 @@ export const MandaiImageCard = ({
   );
 
   const shell = cn(
-    'group relative block aspect-[3/2] w-full overflow-hidden rounded-[20px] bg-[#1d3d1d]',
+    'group relative block aspect-[3/2] w-full overflow-hidden rounded-[12px] bg-[#1d3d1d] md:rounded-[20px]',
     'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fc0]',
     className
   );
