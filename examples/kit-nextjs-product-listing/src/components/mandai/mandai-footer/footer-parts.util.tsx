@@ -118,7 +118,8 @@ export const SocialLink = ({
   const circle =
     'flex h-11 w-11 items-center justify-center rounded-full text-[#faf5e9] transition-colors group-hover:bg-[#ffe88e] group-hover:text-[#003400] group-focus-within:bg-[#ffe88e] group-focus-within:text-[#003400]';
   const glyph = icon ? (
-    <MaskIcon src={icon} className="h-6 w-6" />
+    // 40px wide so wordmark icons (Xiaohongshu) keep their size; square glyphs stay 24px.
+    <MaskIcon src={icon} className="h-6 w-10" />
   ) : (
     <span className="text-xs">{label}</span>
   );
