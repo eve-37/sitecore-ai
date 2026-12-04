@@ -6,6 +6,7 @@ import { Default as ImageWrapper } from '@/components/image/ImageWrapper.dev';
 import { CompatibleLink } from '@/components/content-sdk/CompatibleLink';
 import {
   ArrowLinkContent,
+  fontInherit,
   hasValue,
   linkHref,
   pillButton,
@@ -91,6 +92,7 @@ export const Default = (props: MandaiItinerariesProps): JSX.Element => {
       id={params?.RenderingIdentifier}
       className={cn(
         'component mandai-itineraries w-full bg-[#fbebce] pb-10 pt-5 min-[992px]:pb-[60px] min-[992px]:pt-[43px]',
+        fontInherit,
         params?.styles
       )}
     >

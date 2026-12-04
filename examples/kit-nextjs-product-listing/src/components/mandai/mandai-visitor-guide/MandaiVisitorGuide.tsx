@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 import { Text } from '@sitecore-content-sdk/nextjs';
 import { cn } from '@/lib/utils';
 import { NoDataFallback } from '@/utils/NoDataFallback';
-import { hasValue, serif } from '../shared/mandai-shared.util';
+import { fontInherit, hasValue, serif } from '../shared/mandai-shared.util';
 import { VisitorGuideTabs } from './visitor-guide-tabs.util';
 import type { MandaiVisitorGuideProps } from './mandai-visitor-guide.props';
 
@@ -26,6 +26,7 @@ export const Default = (props: MandaiVisitorGuideProps): JSX.Element => {
       id={params?.RenderingIdentifier}
       className={cn(
         'component mandai-visitor-guide w-full bg-[#faf5e9] py-10 min-[992px]:py-32',
+        fontInherit,
         params?.styles
       )}
     >
