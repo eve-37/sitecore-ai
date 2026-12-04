@@ -3,7 +3,7 @@ import { RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { cn } from '@/lib/utils';
 import { NoDataFallback } from '@/utils/NoDataFallback';
 import { CompatibleLink } from '@/components/content-sdk/CompatibleLink';
-import { MandaiCarousel } from '../shared/mandai-carousel.util';
+import { LoopCarousel } from '../shared/mandai-carousel.util';
 import { MandaiImageCard } from '../shared/mandai-card.util';
 import {
   CircleArrow,
@@ -17,7 +17,9 @@ import type { MandaiIntroProps } from './mandai-intro.props';
 /**
  * MandaiIntro
  * mandai.com homepage block under the masthead: centred heading and intro copy on cream,
- * a dark-green "What's New" card carousel, then three ticket/membership links.
+ * a dark-green "What's New" looping carousel (2 cards, faded neighbours), then three
+ * ticket/membership links. The link title and its arrow turn a lighter green on hover; on
+ * mobile only the titles show.
  */
 
 const QuickLink = ({
@@ -36,15 +38,15 @@ const QuickLink = ({
         field={f.title}
         className={cn(
           serif,
-          'text-[1.5rem] font-bold leading-tight text-[#003400] underline-offset-4 group-hover:underline md:text-[1.625rem]'
+          'text-[18px] font-bold leading-[1.2] text-[#003400] transition-colors group-hover:text-[#01722f] md:text-[26px]'
         )}
       />
-      <CircleArrow className="mt-1" />
+      <CircleArrow className="transition-colors group-hover:bg-[#009b4d] md:mt-0.5" />
     </span>
   );
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col md:gap-3">
       {href && !isEditing ? (
         <a
           href={href}
@@ -61,7 +63,8 @@ const QuickLink = ({
           field={f.text}
           className={cn(
             serif,
-            'm-0 text-[1.125rem] leading-[1.45] text-[#202721] md:text-[1.25rem]'
+            'm-0 text-[20px] leading-[1.3] text-[#202721]',
+            isEditing ? 'mt-2 block' : 'hidden md:block'
           )}
         />
       )}
@@ -115,14 +118,14 @@ export const Default = (props: MandaiIntroProps): JSX.Element => {
 
       {/* What's New */}
       {(isEditing || cards.length > 0 || hasValue(fields.carouselHeading)) && (
-        <div className="bg-[#003400] pb-16 pt-14 md:pb-24 md:pt-16">
+        <div className="overflow-hidden bg-[#003400] pb-16 pt-14 md:pb-24 md:pt-16">
           {fields.carouselHeading && (isEditing || hasValue(fields.carouselHeading)) && (
             <Text
               tag="h2"
               field={fields.carouselHeading}
               className={cn(
                 serif,
-                'm-0 mb-8 px-4 text-center text-[2.25rem] font-bold leading-tight text-[#fc0] md:mb-10 md:text-[3.125rem]'
+                'm-0 mb-8 px-4 text-center text-[2.25rem] font-bold leading-tight text-[#fc0] md:mb-[36px] md:text-[3.125rem]'
               )}
             />
           )}
@@ -133,30 +136,32 @@ export const Default = (props: MandaiIntroProps): JSX.Element => {
               </p>
             )
           ) : (
-            <MandaiCarousel
+            <LoopCarousel
               label={fields.carouselHeading?.value || "What's New"}
               isEditing={isEditing}
-              className={isEditing ? 'px-4' : undefined}
-              trackClassName="px-[max(1rem,calc((100%-958px)/2))] scroll-px-[max(1rem,calc((100%-958px)/2))] gap-[36px]"
-              slideClassName={isEditing ? 'w-[min(85vw,460px)]' : 'w-[min(85vw,460px)]'}
             >
               {cards.map((c, i) => (
-                <MandaiImageCard key={c.id ?? i} card={c} isEditing={isEditing} />
+                <MandaiImageCard
+                  key={c.id ?? i}
+                  card={c}
+                  isEditing={isEditing}
+                  sizes="(min-width: 768px) 560px, 80vw"
+                />
               ))}
-            </MandaiCarousel>
+            </LoopCarousel>
           )}
         </div>
       )}
 
       {/* Ticket / membership links */}
       {(isEditing || quickLinks.length > 0) && (
-        <div className="bg-[#fbebce] px-4 py-14 md:py-20">
+        <div className="bg-[#fbebce] px-5 py-10 md:px-4 md:py-20">
           {quickLinks.length === 0 ? (
             <p className="is-empty-hint text-center text-[#202721]">
               MandaiIntro: pick MandaiCard items in the &quot;quickLinks&quot; field.
             </p>
           ) : (
-            <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-10 md:grid-cols-3 md:gap-11">
+            <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-5 md:grid-cols-3 md:gap-11">
               {quickLinks.map((q, i) => (
                 <QuickLink key={q.id ?? i} item={q} isEditing={isEditing} />
               ))}
