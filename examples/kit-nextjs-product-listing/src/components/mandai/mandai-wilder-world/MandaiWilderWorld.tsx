@@ -211,7 +211,7 @@ export const Default = (props: MandaiWilderWorldProps): JSX.Element => {
               )}
             />
           )}
-          <div className="mx-auto flex w-[calc(100%-40px)] max-w-[1160px] flex-col gap-5 lg:flex-row lg:items-start">
+          <div className="mx-auto flex w-[calc(100%-40px)] max-w-[1180px] flex-col gap-5 md:w-[calc(100%-68px)] lg:w-[calc(100%-100px)] lg:flex-row lg:items-start">
             <ViewAllCard fields={fields} isEditing={isEditing} />
             <div className="min-w-0 flex-1">
               {experiences.length === 0 ? (
