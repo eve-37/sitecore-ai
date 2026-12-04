@@ -9,6 +9,8 @@ import { hasValue, linkHref, serif, type MandaiCardItem } from './mandai-shared.
  * Rounded image card with the title over a dark gradient at the bottom
  * ("What's New" and "Mandai-Exclusive Experiences" on mandai.com). As on mandai.com the
  * card shows only its title and has no hover effect; the text field is editable in Page builder.
+ * The title is optional: without one (e.g. mandai.com's "Be a Friend of Mandai" card, whose
+ * image already carries the words) the card is just the image, with no dark gradient.
  */
 export const MandaiImageCard = ({
   card,
@@ -23,6 +25,12 @@ export const MandaiImageCard = ({
 }): JSX.Element => {
   const f = card.fields ?? {};
   const href = linkHref(f.link);
+  const hasTitle = hasValue(f.title);
+  // Accessible name for a title-less linked card: image alt, else the link text.
+  const alt = f.image?.value?.alt;
+  const label = hasTitle
+    ? undefined
+    : (typeof alt === 'string' && alt) || f.link?.value?.text || undefined;
 
   const body = (
     <>
@@ -32,12 +40,14 @@ export const MandaiImageCard = ({
         className="h-full w-full object-cover"
         sizes={sizes}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_45%,rgba(0,0,0,0.8)_100%)]"
-      />
+      {hasTitle && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.8)_100%)]"
+        />
+      )}
       <div className="absolute inset-x-0 bottom-0 px-[15px] pb-5 md:px-[25px] md:pb-[35px]">
-        {(isEditing || hasValue(f.title)) && f.title && (
+        {(isEditing || hasTitle) && f.title && (
           <Text
             tag="h3"
             field={f.title}
@@ -80,6 +90,7 @@ export const MandaiImageCard = ({
   return href ? (
     <a
       href={href}
+      aria-label={label}
       target={f.link?.value?.target || undefined}
       rel={f.link?.value?.target === '_blank' ? 'noopener noreferrer' : undefined}
       className={shell}
