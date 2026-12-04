@@ -7,8 +7,9 @@ import { ChevronIcon } from './mandai-shared.util';
 
 /*
  * Looping carousels that copy mandai.com's slick settings:
- * - LoopCarousel  ("What's New"): 2 cards (1 below 768px) in the middle, neighbours peeking
- *   in at 20% opacity, yellow chevrons outside the cards, 500ms ease, infinite.
+ * - LoopCarousel  ("What's New", "A Wilder Way to Eat and Shop", animals): 2 cards (1 below
+ *   768px) in the middle 76% (1180px wide from 1440px), neighbours peeking in at 20% opacity,
+ *   chevrons at the edges (outside the cards from 1440px), 500ms ease, infinite.
  * - FocusCarousel ("Mandai-Exclusive Experiences"): one full-size current card and the next
  *   card shrunk to 69% at 50% opacity, clipped so nothing else shows; 20px after each card;
  *   round buttons bottom right on desktop, swipe only on mobile, infinite.
@@ -106,10 +107,13 @@ export const LoopCarousel = ({
   children,
   label,
   isEditing,
+  arrowClassName = 'text-[#fc0] focus-visible:outline-[#fc0]',
 }: {
   children: ReactNode;
   label: string;
   isEditing: boolean;
+  /** Arrow colour: yellow on dark green ("What's New"), green on cream (default: yellow). */
+  arrowClassName?: string;
 }): JSX.Element => {
   const slides = Children.toArray(children);
   const n = slides.length;
@@ -126,57 +130,62 @@ export const LoopCarousel = ({
 
   const rendered = loop ? [...slides, ...slides, ...slides] : slides;
   const step = 100 / visible;
-  const arrow =
-    'absolute top-1/2 z-[2] flex h-8 w-[18px] -translate-y-1/2 items-center justify-center text-[#fc0] md:h-10 md:w-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fc0]';
+  const arrow = cn(
+    'absolute top-1/2 z-[2] flex h-8 w-[18px] -translate-y-1/2 items-center justify-center min-[992px]:h-10 min-[992px]:w-[23px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+    arrowClassName
+  );
 
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className="relative mx-auto w-[calc(100%-90px)] max-w-[1180px] md:w-[calc(100%-220px)]"
+      className="relative mx-auto w-[calc(100%-26px)] min-[992px]:w-[calc(100%-40px)] min-[992px]:max-w-[1356px] min-[1440px]:max-w-[1180px]"
     >
-      <ul
-        aria-live="polite"
-        onTransitionEnd={(e) => e.target === e.currentTarget && onSettled()}
-        {...swipe}
-        className={cn(
-          'm-0 flex list-none touch-pan-y p-0',
-          animate && !reduced && 'transition-transform duration-500 ease-[ease]'
-        )}
-        style={{ transform: `translateX(-${index * step}%)` }}
-      >
-        {rendered.map((s, i) => {
-          const active = i >= index && i < index + visible;
-          const isClone = loop && (i < n || i >= 2 * n);
-          return (
-            <li
-              key={i}
-              aria-hidden={!active || undefined}
-              inert={!active}
-              aria-roledescription={isClone ? undefined : 'slide'}
-              className="shrink-0 px-[5px] md:px-[18px]"
-              style={{ width: `${step}%` }}
-            >
-              <div
-                className={cn(
-                  'transition-opacity duration-500',
-                  active ? 'opacity-100' : 'opacity-[0.2]'
-                )}
+      {/* Below 1440px the cards take the middle 76% and the neighbours show in the 12% gutters. */}
+      <div className="px-[12%] min-[1440px]:px-0">
+        <ul
+          aria-live="polite"
+          onTransitionEnd={(e) => e.target === e.currentTarget && onSettled()}
+          {...swipe}
+          className={cn(
+            'm-0 flex list-none touch-pan-y p-0',
+            animate && !reduced && 'transition-transform duration-500 ease-[ease]'
+          )}
+          style={{ transform: `translateX(-${index * step}%)` }}
+        >
+          {rendered.map((s, i) => {
+            const active = i >= index && i < index + visible;
+            const isClone = loop && (i < n || i >= 2 * n);
+            return (
+              <li
+                key={i}
+                aria-hidden={!active || undefined}
+                inert={!active}
+                aria-roledescription={isClone ? undefined : 'slide'}
+                className="shrink-0 px-[5px] min-[992px]:px-[18px]"
+                style={{ width: `${step}%` }}
               >
-                {s}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                <div
+                  className={cn(
+                    'transition-opacity duration-500',
+                    active ? 'opacity-100' : 'opacity-[0.2]'
+                  )}
+                >
+                  {s}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
       {loop && (
         <>
           <button
             type="button"
             aria-label="Previous"
             onClick={() => go(-1)}
-            className={cn(arrow, 'left-[-32px] md:left-[-58px]')}
+            className={cn(arrow, 'left-[10px] min-[1440px]:left-[-58px]')}
           >
             <ChevronIcon direction="left" className="h-full w-full" strokeWidth={2.5} />
           </button>
@@ -184,7 +193,7 @@ export const LoopCarousel = ({
             type="button"
             aria-label="Next"
             onClick={() => go(1)}
-            className={cn(arrow, 'right-[-32px] md:right-[-58px]')}
+            className={cn(arrow, 'right-[10px] min-[1440px]:right-[-58px]')}
           >
             <ChevronIcon className="h-full w-full" strokeWidth={2.5} />
           </button>

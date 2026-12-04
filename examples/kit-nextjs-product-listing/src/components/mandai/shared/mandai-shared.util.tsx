@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import type { Field, ImageField, LinkField } from '@sitecore-content-sdk/nextjs';
+import type { Field, ImageField, LinkField, RichTextField } from '@sitecore-content-sdk/nextjs';
 
 /*
  * Shared Mandai typography, colours, icons and item types for the homepage components.
@@ -41,6 +41,18 @@ export type MandaiLinkItem = ReferencedItem<{ link?: LinkField }>;
 export type MandaiCardItem = ReferencedItem<{
   title?: Field<string>;
   text?: Field<string>;
+  image?: ImageField;
+  link?: LinkField;
+}>;
+
+/**
+ * /sitecore/templates/Project/mandai/MandaiTeaser - image + heading + rich text + link.
+ * Used by the itinerary cards and the Visitor Guide tabs (`label` = the tab button text).
+ */
+export type MandaiTeaserItem = ReferencedItem<{
+  label?: Field<string>;
+  title?: Field<string>;
+  body?: RichTextField;
   image?: ImageField;
   link?: LinkField;
 }>;
@@ -98,3 +110,25 @@ export const CircleArrow = ({
     <ChevronIcon className="h-4 w-4" strokeWidth={2.5} />
   </span>
 );
+
+/**
+ * "Explore More" style link: bold green text and a green circle arrow; on hover the text and
+ * the circle turn lighter green (mandai.com "md-link-with-arrow").
+ */
+export const ArrowLinkContent = ({ text }: { text?: string }): JSX.Element => (
+  <span
+    className={[
+      serif,
+      'inline-flex items-center gap-[10px] text-base font-bold leading-[1.3] text-[#003400] transition-colors group-hover/arrow:text-[#01722f]',
+    ].join(' ')}
+  >
+    {text}
+    <CircleArrow className="transition-colors group-hover/arrow:bg-[#009b4d]" />
+  </span>
+);
+
+/** Yellow pill button (mandai.com "md-button-big"); lighter yellow on hover. */
+export const pillButton = [
+  serif,
+  'inline-flex min-h-12 items-center justify-center rounded-[30px] bg-[#fc0] px-4 py-3 text-base font-bold leading-6 text-[#003400] no-underline transition-colors hover:bg-[#ffe88e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003400]',
+].join(' ');
