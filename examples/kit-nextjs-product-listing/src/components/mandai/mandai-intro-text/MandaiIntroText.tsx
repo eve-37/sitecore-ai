@@ -2,7 +2,7 @@ import type { JSX } from 'react';
 import { RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { cn } from '@/lib/utils';
 import { NoDataFallback } from '@/utils/NoDataFallback';
-import { hasValue, serif } from '../shared/mandai-shared.util';
+import { fontInherit, hasValue, serif } from '../shared/mandai-shared.util';
 import type { MandaiIntroTextProps } from './mandai-intro-text.props';
 
 /**
@@ -22,6 +22,7 @@ export const Default = (props: MandaiIntroTextProps): JSX.Element => {
       id={params?.RenderingIdentifier}
       className={cn(
         'component mandai-intro-text w-full bg-[#fbebce] px-4 py-14 text-center md:py-16',
+        fontInherit,
         params?.styles
       )}
     >
