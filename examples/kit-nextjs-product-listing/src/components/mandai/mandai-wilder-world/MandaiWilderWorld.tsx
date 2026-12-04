@@ -19,10 +19,19 @@ import type { MandaiWilderWorldProps } from './mandai-wilder-world.props';
 /**
  * MandaiWilderWorld
  * "A Wilder World Awaits" on mandai.com: heading + intro, square image tiles (4 across on
- * desktop, 2 x 2 with titles only on mobile, no hover effect), then the "Mandai-Exclusive
- * Experiences" looping carousel (current card full size, the next ones at 69% and half
- * opacity) led by a dark-green "View All" card.
+ * desktop, 2 x 2 with titles only on mobile; the photo zooms while the text is hovered), then
+ * the "Mandai-Exclusive Experiences" looping carousel (current card full size, the next ones at
+ * 69% and half opacity) led by a dark-green "View All" card.
  */
+
+/*
+ * As on mandai.com: the photo zooms to 125% (0.3s ease-in) only while the cursor is over the
+ * title or text. Hovering the photo itself, keyboard focus and touch screens do not zoom.
+ */
+const zoomImage = cn(
+  'h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[ease-in]',
+  '[@media(hover:hover)]:[.mandai-wilder-panel:has(.mandai-wilder-text:hover)_&]:scale-[1.25]'
+);
 
 const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }): JSX.Element => {
   const f = item.fields ?? {};
@@ -32,14 +41,14 @@ const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }
       <ImageWrapper
         image={f.image}
         wrapperClass="absolute inset-0"
-        className="h-full w-full object-cover"
+        className={zoomImage}
         sizes="(min-width: 1024px) 25vw, 50vw"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_61%,rgba(0,0,0,1)_100%)]"
       />
-      <div className="absolute inset-x-0 bottom-0 px-[10px] pb-[14px] md:pb-5 md:pl-[23px] md:pr-[26px]">
+      <div className="mandai-wilder-text absolute inset-x-0 bottom-0 px-[10px] pb-[14px] md:pb-5 md:pl-[23px] md:pr-[26px]">
         {f.title && (isEditing || hasValue(f.title)) && (
           <span className="flex items-center gap-1 text-white">
             <Text
@@ -70,7 +79,7 @@ const Panel = ({ item, isEditing }: { item: MandaiCardItem; isEditing: boolean }
     </>
   );
   const shell =
-    'relative block aspect-square overflow-hidden bg-[#1d3d1d] focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#fc0]';
+    'mandai-wilder-panel relative block aspect-square overflow-hidden bg-[#1d3d1d] focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-[#fc0]';
   return href && !isEditing ? (
     <a href={href} className={shell}>
       {inner}
