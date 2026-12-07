@@ -86,7 +86,10 @@ export const Default = (props: MandaiLandingBannerProps): JSX.Element => {
     <section
       data-component="MandaiLandingBanner"
       id={params?.RenderingIdentifier}
-      className={cn('component mandai-landing-banner w-full', params?.styles)}
+      className={cn(
+        'component mandai-landing-banner w-full min-[992px]:mb-[-15px]',
+        params?.styles
+      )}
     >
       {slides.length === 0 ? (
         isEditing && (

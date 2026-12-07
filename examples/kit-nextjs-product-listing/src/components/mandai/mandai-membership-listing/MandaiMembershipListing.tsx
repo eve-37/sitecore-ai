@@ -102,7 +102,11 @@ export const Default = (props: MandaiMembershipListingProps): JSX.Element => {
     <div
       data-component="MandaiMembershipListing"
       id={params?.RenderingIdentifier}
-      className={cn('component mandai-membership-listing w-full', fontInherit, params?.styles)}
+      className={cn(
+        'component mandai-membership-listing w-full bg-[#faf5e9]',
+        fontInherit,
+        params?.styles
+      )}
     >
       {isEditing ? (
         <div className="mx-auto max-w-[1180px] px-2 py-5">
