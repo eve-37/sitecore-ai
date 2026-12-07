@@ -22,7 +22,7 @@ export const Default = (props: MandaiRichTextProps): JSX.Element => {
     <div
       data-component="MandaiRichText"
       id={params?.RenderingIdentifier}
-      className={cn('component mandai-rich-text w-full', fontInherit, params?.styles)}
+      className={cn('component mandai-rich-text w-full bg-[#faf5e9]', fontInherit, params?.styles)}
     >
       {showHeading && (
         <div className="px-5 py-5 min-[992px]:mx-auto min-[992px]:py-[43px] min-[992px]:max-w-[1000px] min-[992px]:px-[10px]">
@@ -42,7 +42,7 @@ export const Default = (props: MandaiRichTextProps): JSX.Element => {
             field={fields.body}
             className={cn(
               serif,
-              'mb-10 px-5 text-[20px] leading-[26px] text-[#202721] min-[992px]:mx-auto min-[992px]:max-w-[1000px] min-[992px]:px-[10px]',
+              'mb-[15px] px-5 text-[20px] leading-[26px] text-[#202721] min-[992px]:mx-auto min-[992px]:max-w-[1000px] min-[992px]:px-[10px]',
               '[&_p]:mb-[15px] [&_p]:mt-0 [&_b]:font-bold [&_strong]:font-bold [&_a]:text-[#003400] [&_a]:underline'
             )}
           />
