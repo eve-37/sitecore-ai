@@ -24,7 +24,11 @@ export const Default = (props: MandaiImageTextSplitProps): JSX.Element => {
     <div
       data-component="MandaiImageTextSplit"
       id={params?.RenderingIdentifier}
-      className={cn('component mandai-image-text-split mb-14 w-full', fontInherit, params?.styles)}
+      className={cn(
+        'component mandai-image-text-split w-full bg-[#faf5e9] pb-14',
+        fontInherit,
+        params?.styles
+      )}
     >
       <div className="bg-[#fbebce] pb-8 pt-10 min-[992px]:pt-8">
         <div className="mx-auto flex flex-col gap-10 min-[992px]:max-w-[1000px] min-[992px]:flex-row min-[992px]:gap-0">
