@@ -28,7 +28,7 @@ export const Default = (props: MandaiAccordionProps): JSX.Element => {
       data-component="MandaiAccordion"
       id={params?.RenderingIdentifier}
       className={cn(
-        'component mandai-accordion w-full py-10 min-[992px]:py-[60px]',
+        'component mandai-accordion w-full bg-[#faf5e9] py-10 min-[992px]:py-[60px]',
         fontInherit,
         params?.styles
       )}
