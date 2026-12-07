@@ -154,6 +154,8 @@ import * as MandaiPageTitle from 'src/components/mandai/mandai-page-title/Mandai
 import * as MandaiAnchorNav from 'src/components/mandai/mandai-anchor-nav/MandaiAnchorNav';
 import * as MandaiAccordion from 'src/components/mandai/mandai-accordion/MandaiAccordion';
 import * as MandaiRichText from 'src/components/mandai/mandai-rich-text/MandaiRichText';
+import * as MandaiMembershipListing from 'src/components/mandai/mandai-membership-listing/MandaiMembershipListing';
+import * as MandaiImageTextSplit from 'src/components/mandai/mandai-image-text-split/MandaiImageTextSplit';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LogoItem from 'src/components/logo-tabs/LogoItem';
@@ -408,6 +410,8 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MandaiAnchorNav', { ...MandaiAnchorNav }],
   ['MandaiAccordion', { ...MandaiAccordion }],
   ['MandaiRichText', { ...MandaiRichText }],
+  ['MandaiMembershipListing', { ...MandaiMembershipListing }],
+  ['MandaiImageTextSplit', { ...MandaiImageTextSplit }],
   ['Meteors', { ...Meteors, componentType: 'client' }],
   ['LogoTabs', { ...LogoTabs, componentType: 'client' }],
   ['LogoItem', { ...LogoItem }],
