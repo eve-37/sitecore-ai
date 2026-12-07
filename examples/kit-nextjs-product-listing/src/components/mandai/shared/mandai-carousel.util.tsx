@@ -9,6 +9,7 @@ import { ChevronIcon } from './mandai-shared.util';
  * Looping carousels that copy mandai.com's slick settings:
  * - LoopCarousel  ("What's New", "A Wilder Way to Eat and Shop", animals): 2 cards (1 below
  *   768px) in the middle 76% (1180px wide from 1440px), neighbours peeking in at 20% opacity,
+ *   the track sits a little left of centre as on mandai.com (Bootstrap row offsets),
  *   chevrons at the edges (outside the cards from 1440px), 500ms ease, infinite.
  * - FocusCarousel ("Mandai-Exclusive Experiences"): one full-size current card and the next
  *   card shrunk to 69% at 50% opacity, clipped so nothing else shows; 20px after each card;
@@ -140,7 +141,7 @@ export const LoopCarousel = ({
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className="relative mx-auto w-[calc(100%-26px)] min-[992px]:w-[calc(100%-40px)] min-[992px]:max-w-[1356px] min-[1440px]:max-w-[1180px]"
+      className="relative ml-[3px] w-[calc(100%-26px)] min-[992px]:ml-[10px] min-[992px]:w-[calc(100%-40px)] min-[992px]:max-w-[1356px] min-[1200px]:ml-0 min-[1200px]:w-[calc(100%-20px)] min-[1440px]:ml-[calc((100%-1200px)/2)] min-[1440px]:w-[1180px] min-[1440px]:max-w-[1180px]"
     >
       {/* Below 1440px the cards take the middle 76% and the neighbours show in the 12% gutters. */}
       <div className="px-[12%] min-[1440px]:px-0">
