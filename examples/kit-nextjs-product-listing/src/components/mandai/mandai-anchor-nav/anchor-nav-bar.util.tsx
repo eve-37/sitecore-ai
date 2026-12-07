@@ -90,8 +90,9 @@ export const AnchorNavBar = ({
         <ul
           ref={listRef}
           className={cn(
-            'm-0 list-none overflow-hidden whitespace-nowrap p-0 text-center text-[0px] max-[991px]:overflow-x-auto',
-            '[scrollbar-width:thin]'
+            'm-0 list-none overflow-hidden whitespace-nowrap p-0 text-center text-[0px]',
+            // As on mandai.com: swipeable only on touch screens, with a 5px scrollbar.
+            '[@media(pointer:coarse)]:overflow-x-auto [&::-webkit-scrollbar]:h-[5px] [&::-webkit-scrollbar-thumb]:shadow-[inset_0_0_1px_rgba(0,0,0,0.5)]'
           )}
         >
           {links.map((l, i) => (
