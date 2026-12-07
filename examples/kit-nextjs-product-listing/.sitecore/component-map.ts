@@ -148,6 +148,12 @@ import * as MandaiSocialGrid from 'src/components/mandai/mandai-social-grid/Mand
 import * as MandaiQuoteCarousel from 'src/components/mandai/mandai-quote-carousel/MandaiQuoteCarousel';
 import * as MandaiConservationBanner from 'src/components/mandai/mandai-conservation-banner/MandaiConservationBanner';
 import * as MandaiFooter from 'src/components/mandai/mandai-footer/MandaiFooter';
+import * as MandaiBreadcrumb from 'src/components/mandai/mandai-breadcrumb/MandaiBreadcrumb';
+import * as MandaiLandingBanner from 'src/components/mandai/mandai-landing-banner/MandaiLandingBanner';
+import * as MandaiPageTitle from 'src/components/mandai/mandai-page-title/MandaiPageTitle';
+import * as MandaiAnchorNav from 'src/components/mandai/mandai-anchor-nav/MandaiAnchorNav';
+import * as MandaiAccordion from 'src/components/mandai/mandai-accordion/MandaiAccordion';
+import * as MandaiRichText from 'src/components/mandai/mandai-rich-text/MandaiRichText';
 import * as Meteors from 'src/components/magicui/meteors';
 import * as LogoTabs from 'src/components/logo-tabs/LogoTabs';
 import * as LogoItem from 'src/components/logo-tabs/LogoItem';
@@ -396,6 +402,12 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['MandaiQuoteCarousel', { ...MandaiQuoteCarousel }],
   ['MandaiConservationBanner', { ...MandaiConservationBanner }],
   ['MandaiFooter', { ...MandaiFooter }],
+  ['MandaiBreadcrumb', { ...MandaiBreadcrumb }],
+  ['MandaiLandingBanner', { ...MandaiLandingBanner }],
+  ['MandaiPageTitle', { ...MandaiPageTitle }],
+  ['MandaiAnchorNav', { ...MandaiAnchorNav }],
+  ['MandaiAccordion', { ...MandaiAccordion }],
+  ['MandaiRichText', { ...MandaiRichText }],
   ['Meteors', { ...Meteors, componentType: 'client' }],
   ['LogoTabs', { ...LogoTabs, componentType: 'client' }],
   ['LogoItem', { ...LogoItem }],
