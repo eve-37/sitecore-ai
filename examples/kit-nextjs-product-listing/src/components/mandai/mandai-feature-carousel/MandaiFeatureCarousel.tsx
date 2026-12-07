@@ -16,7 +16,13 @@ import type { MandaiFeatureCarouselProps } from './mandai-feature-carousel.props
  * up on hover. An optional background image fills the section from the bottom, with extra
  * space under the carousel so the scenery shows.
  */
-export const Default = (props: MandaiFeatureCarouselProps): JSX.Element => {
+const FeatureCarousel = ({
+  props,
+  background,
+}: {
+  props: MandaiFeatureCarouselProps;
+  background: string;
+}): JSX.Element => {
   const { fields, params, page } = props;
   const isEditing = page?.mode?.isEditing ?? false;
 
@@ -31,7 +37,8 @@ export const Default = (props: MandaiFeatureCarouselProps): JSX.Element => {
       data-component="MandaiFeatureCarousel"
       id={params?.RenderingIdentifier}
       className={cn(
-        'component mandai-feature-carousel relative w-full overflow-hidden bg-[#faf5e9] pt-10 min-[992px]:pt-[60px]',
+        'component mandai-feature-carousel relative w-full overflow-hidden pt-10 min-[992px]:pt-[60px]',
+        background,
         hasBg ? 'pb-[150px] min-[992px]:pb-[250px]' : 'pb-10 min-[992px]:pb-[60px]',
         params?.styles
       )}
@@ -93,3 +100,13 @@ export const Default = (props: MandaiFeatureCarouselProps): JSX.Element => {
     </section>
   );
 };
+
+/** Paper background (#faf5e9), e.g. the homepage "A Wilder Way to Eat and Shop". */
+export const Default = (props: MandaiFeatureCarouselProps): JSX.Element => (
+  <FeatureCarousel props={props} background="bg-[#faf5e9]" />
+);
+
+/** Cream background (#fbebce), e.g. "What's Happening" on the Memberships page. */
+export const Cream = (props: MandaiFeatureCarouselProps): JSX.Element => (
+  <FeatureCarousel props={props} background="bg-[#fbebce]" />
+);
